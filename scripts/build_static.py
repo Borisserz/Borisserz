@@ -38,77 +38,138 @@ PALETTES = {
 }
 
 SECTIONS = {
-    "apps": "Shipped apps",
-    "open-source": "Open source",
+    "ai": "AI & Backend Systems",
+    "apps": "Shipped iOS Apps",
+    "open-source": "Open Source",
     "activity": "Activity",
     "stack": "Stack",
     "contact": "Contact",
 }
 
-# Product rows on the profile. Store IDs are App Store numeric ids.
+HERO_THEMES = {
+    "dark": {
+        "bg": "#1F1F24",
+        "preview_bg": "#1B1B1F",
+        "titlebar": "#292A30",
+        "border": "#3B3B41",
+        "gutter": "#4C4C52",
+        "text": "#DFDFE0",
+        "muted": "#8E8E93",
+        "kw": "#FF7AB2",
+        "type": "#6BDFFF",
+        "str": "#FF8170",
+        "phone_bg": "#1F1F24",
+        "phone_border": "#48484E",
+        "notch": "#000000",
+        "pill_bg": "#2C2C31",
+    },
+    "light": {
+        "bg": "#FFFFFF",
+        "preview_bg": "#F7F7F9",
+        "titlebar": "#F2F2F4",
+        "border": "#D8D8DC",
+        "gutter": "#B4B4B8",
+        "text": "#262626",
+        "muted": "#6E6E73",
+        "kw": "#9B2393",
+        "type": "#0B4F79",
+        "str": "#C41A16",
+        "phone_bg": "#FFFFFF",
+        "phone_border": "#C7C7CC",
+        "notch": "#1C1C1E",
+        "pill_bg": "#F0F0F3",
+    },
+}
+
+# NDA-safe production AI & backend systems + open-source prototip.
+AI_SYSTEMS = [
+    {
+        "slug": "workbench",
+        "name": "Grounded Analytics Workbench",
+        "tag": "Production",
+        "accent_tag": True,
+        "blurb": "Chat-first enterprise BI workbench: strict Fact Grounding, read-only Postgres MCP agent, PDF/DOCX/PPTX & Mermaid.",
+        "chips": "FastAPI \u00b7 React / TypeScript \u00b7 MCP \u00b7 Docker Compose \u00b7 257+ tests",
+    },
+    {
+        "slug": "idp",
+        "name": "On-Prem Document Intelligence & RAG",
+        "tag": "Production",
+        "accent_tag": True,
+        "blurb": "Office/PDF to canonical RAG Markdown (226+ tests) + hybrid layout, OCR & VLM extraction for scanned waybills.",
+        "chips": "Python \u00b7 Docling \u00b7 OpenCV \u00b7 TrOCR ONNX \u00b7 Qwen VLM",
+    },
+    {
+        "slug": "prototip",
+        "name": "prototip \u2014 Multi-Tenant NL-to-SQL BI",
+        "tag": "Open Source",
+        "accent_tag": False,
+        "blurb": "Natural language to guarded SQL on ClickHouse with interactive charts, dashboards, and automated reports.",
+        "chips": "ClickHouse \u00b7 LangGraph \u00b7 FastAPI \u00b7 React \u00b7 RAG",
+    },
+]
+
+# Shipped App Store products. Store IDs are App Store numeric ids.
 APPS = [
     {
         "slug": "workouttracker",
         "name": "WorkoutTracker",
         "github": "https://github.com/Borisserz/WorkoutTracker",
         "store": "https://apps.apple.com/us/app/ai-workout-coach-gym-tracker/id6774895106",
-        "blurb": "On-device form analysis. Live Activities, watchOS, Vertex AI coach.",
-        "chips": "Vision · Core ML · Live Activities · watchOS",
+        "blurb": "5-star gym tracker: on-device CoreML/Vision rep counting, standalone watchOS, HealthKit CNS & Gemini coach.",
+        "chips": "Swift 6 \u00b7 Vision \u00b7 Core ML \u00b7 Live Activities \u00b7 watchOS",
     },
     {
         "slug": "foodtracker",
         "name": "FoodTracker",
         "github": "https://github.com/Borisserz/FoodTracker",
         "store": "https://apps.apple.com/us/app/foodtracker-ai-macro-tracker/id6778506345",
-        "blurb": "Gemini vision meals. Shares an App Group so training load sets macros.",
-        "chips": "HealthKit · Gemini · Computer vision",
+        "blurb": "v2.1 (7 locales): Vertex AI meal/menu scanning, VisionKit barcode, HealthKit & App Group sync.",
+        "chips": "SwiftData \u00b7 Vertex AI \u00b7 HealthKit \u00b7 OAuth 2.0",
     },
     {
         "slug": "fitrpg",
         "name": "FitRPG",
         "github": "https://github.com/Borisserz/rpg-fitness",
-        "store": "https://apps.apple.com/tr/app/fitrpg-fitness-workout-rpg/id6785639478",
-        "blurb": "Camera rep tracking powers Arena PvP, clans, raids. Free, no IAP.",
-        "chips": "SwiftUI · HealthKit · Firebase",
+        "store": "https://apps.apple.com/us/app/fitrpg-fitness-workout-rpg/id6785639478",
+        "blurb": "v2.1 fitness RPG: on-device camera rep tracking powers Firebase multiplayer Arena PvP, clans & raids.",
+        "chips": "SwiftUI \u00b7 Vision Camera \u00b7 HealthKit \u00b7 Firebase",
     },
     {
         "slug": "yoga",
-        "name": "Yoga",
+        "name": "Yoga Coach & relax",
         "github": "https://github.com/Borisserz/Yoga",
         "store": "https://apps.apple.com/us/app/yoga-coach-relax/id6795662863",
-        "blurb": "Real-time pose tracking, joint angles, spoken feedback, leaderboard.",
-        "chips": "Vision · VNHumanBodyPose · Firestore",
-    },
-    {
-        "slug": "stepper",
-        "name": "Stepper",
-        "github": "https://github.com/Borisserz/Stepper",
-        "store": "",
-        "blurb": "Pedometer and route tracker. Work in progress, UI-first.",
-        "chips": "MapKit · Core Location · WIP",
+        "blurb": "Real-time Vision pose guidance, adaptive daily flows, breath work & HealthKit mindful minutes.",
+        "chips": "SwiftUI \u00b7 SwiftData \u00b7 VNHumanBodyPose \u00b7 Firebase",
     },
 ]
 
 STATUS = [
     ("Minsk, BY", False),
-    ("3rd-year CS @ BSUIR", False),
-    ("Open to iOS internships", True),
+    ("AI Engineer", True),
+    ("4 App Store Apps", True),
+    ("184+ OSS PRs", False),
+    ("BSUIR '27", False),
 ]
 
-# Every entry below is backed by code in the repositories / resume, not aspiration.
+# Every entry below is backed by code in production or public repositories.
 STACK = [
-    ("iOS", ["Swift", "SwiftUI", "SwiftData", "Swift Charts", "WidgetKit",
-             "Live Activities", "HealthKit", "MapKit", "Core ML", "Vision",
-             "watchOS"]),
-    ("Patterns", ["MVVM", "Combine", "async/await", "Actors", "REST"]),
-    ("Backend", ["Python", "FastAPI", "Java", "Node.js", "Firebase", "Docker"]),
-    ("Data & AI", ["Vertex AI", "Gemini", "pandas", "NumPy", "DuckDB",
-                   "ClickHouse", "LangChain", "LangGraph", "Airflow"]),
-    ("Web & tooling", ["TypeScript", "React", "Tailwind", "Framer Motion",
-                       "Xcode", "Figma", "GitHub Actions", "pytest"]),
+    ("AI & Backend", ["Python", "FastAPI", "LLM / VLM", "RAG & IDP", "MCP",
+                      "PostgreSQL", "ClickHouse", "LangGraph", "Docker", "pytest"]),
+    ("Apple Platforms", ["Swift 6", "SwiftUI", "SwiftData", "UIKit", "HealthKit",
+                         "watchOS", "Core ML", "Vision", "WidgetKit", "ActivityKit",
+                         "Firebase"]),
+    ("Web & Tooling", ["TypeScript", "React", "Vite", "Playwright", "XeLaTeX",
+                       "GitHub Actions", "Xcode", "Figma"]),
 ]
 
-BADGES = [("telegram", "Telegram"), ("linkedin", "LinkedIn"), ("appstore", "App Store")]
+BADGES = [
+    ("telegram", "Telegram"),
+    ("linkedin", "LinkedIn"),
+    ("appstore", "App Store"),
+    ("email", "Email"),
+]
 
 CHIP_H = 40
 CHIP_PAD = 18
@@ -167,9 +228,121 @@ def section_header(title, p):
     return out
 
 
+def hero_svg(theme, p):
+    t = HERO_THEMES[theme]
+    label = (
+        "Boris Serzhanovich, AI Engineer and Native iOS Developer. "
+        "Xcode editor declaring an Engineer profile next to a preview of "
+        "WorkoutTracker, FoodTracker, FitRPG, Yoga Coach and AI systems."
+    )
+    code_lines = [
+        (72, '<tspan fill="%s">struct</tspan> <tspan fill="%s">Boris</tspan>: <tspan fill="%s">Engineer</tspan> {' % (t["kw"], t["type"], t["type"])),
+        (114, '<tspan fill="%s">let</tspan> role  = [<tspan fill="%s">"AI Engineer"</tspan>, <tspan fill="%s">"Native iOS"</tspan>]' % (t["kw"], t["str"], t["str"])),
+        (114, '<tspan fill="%s">let</tspan> base  = <tspan fill="%s">"Minsk \u00b7 BSUIR \'27"</tspan>' % (t["kw"], t["str"])),
+        (114, '<tspan fill="%s">let</tspan> ai    = [.llmAgents, .ragIdp, .mcp]' % t["kw"]),
+        (114, '<tspan fill="%s">let</tspan> apple = [.swiftUI, .vision, .watchOS]' % t["kw"]),
+        (114, ""),
+        (114, '<tspan fill="%s">var</tspan> body: <tspan fill="%s">some</tspan> <tspan fill="%s">Portfolio</tspan> {' % (t["kw"], t["kw"], t["type"])),
+        (156, '<tspan fill="%s">Shipped</tspan>(apps: 4, ossPRs: 184)' % t["type"]),
+        (114, "}"),
+        (72, "}"),
+    ]
+    pills = [
+        (820, 254, "WorkoutTracker"),
+        (962, 254, "FoodTracker"),
+        (820, 302, "FitRPG"),
+        (962, 302, "Yoga Coach"),
+    ]
+
+    out = [
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" '
+        'width="1200" height="420" role="img" aria-label="%s">' % esc(label),
+        "  <title>Boris Serzhanovich \u2014 AI Engineer &amp; Native iOS Developer</title>",
+        "  <defs>",
+        '    <clipPath id="window">',
+        '      <rect x="1" y="1" width="1198" height="418" rx="16"/>',
+        "    </clipPath>",
+        "  </defs>",
+        '  <g clip-path="url(#window)">',
+        '    <rect x="0" y="0" width="1200" height="420" fill="%s"/>' % t["bg"],
+        '    <rect x="712" y="48" width="488" height="372" fill="%s"/>' % t["preview_bg"],
+        '    <rect x="712" y="48" width="1" height="372" fill="%s"/>' % t["border"],
+        '    <rect x="0" y="0" width="1200" height="48" fill="%s"/>' % t["titlebar"],
+        '    <rect x="0" y="47" width="1200" height="1" fill="%s"/>' % t["border"],
+        '    <circle cx="28" cy="24" r="7" fill="#FF5F57"/>',
+        '    <circle cx="52" cy="24" r="7" fill="#FEBC2E"/>',
+        '    <circle cx="76" cy="24" r="7" fill="#28C840"/>',
+        '    <rect x="100" y="13" width="22" height="22" rx="6" fill="%s"/>' % p["accent"],
+        '    <path d="M107 18.5 L113 24 L107 29.5" fill="none" stroke="#FFFFFF" '
+        'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+        '    <text x="134" y="31" font-family="%s" font-size="20" fill="%s">Boris.swift</text>' % (SANS, t["text"]),
+        '    <text x="1176" y="31" text-anchor="end" font-family="%s" font-size="18" '
+        'fill="%s">AI Engineering \u00b7 Native iOS \u00b7 Swift 6 \u00b7 Python</text>' % (SANS, t["muted"]),
+        '    <g font-family="%s" font-size="17" fill="%s" text-anchor="end">' % (MONO, t["gutter"]),
+    ]
+    for idx in range(1, 11):
+        out.append('      <text x="48" y="%d">%d</text>' % (104 + (idx - 1) * 31, idx))
+    out.append("    </g>")
+    out.append('    <g font-family="%s" font-size="22" fill="%s">' % (MONO, t["text"]))
+    for idx, (x_pos, content) in enumerate(code_lines):
+        if content:
+            out.append('      <text x="%d" y="%d">%s</text>' % (x_pos, 104 + idx * 31, content))
+    out.extend([
+        "    </g>",
+        '    <text x="736" y="74" font-family="%s" font-size="18" letter-spacing="1.6" fill="%s">PREVIEW</text>' % (SANS, t["muted"]),
+        '    <rect x="800" y="88" width="312" height="312" rx="34" fill="%s" stroke="%s"/>' % (t["phone_bg"], t["phone_border"]),
+        '    <rect x="912" y="102" width="88" height="12" rx="6" fill="%s"/>' % t["notch"],
+        '    <circle cx="956" cy="148" r="26" fill="%s"/>' % p["accent"],
+        '    <text x="956" y="158" text-anchor="middle" font-family="%s" font-size="26" font-weight="600" fill="#FFFFFF">B</text>' % SANS,
+        '    <text x="956" y="198" text-anchor="middle" font-family="%s" font-size="23" font-weight="600" fill="%s">Boris Serzhanovich</text>' % (SANS, t["text"]),
+        '    <text x="956" y="222" text-anchor="middle" font-family="%s" font-size="16" fill="%s">AI Engineer \u00b7 Native iOS</text>' % (SANS, t["muted"]),
+        '    <rect x="820" y="238" width="272" height="1" fill="%s"/>' % t["border"],
+        '    <g font-family="%s" font-size="14" fill="%s">' % (SANS, t["text"]),
+    ])
+    for px, py, title in pills:
+        out.extend([
+            '      <rect x="%d" y="%d" width="130" height="38" rx="9" fill="%s"/>' % (px, py, t["pill_bg"]),
+            '      <circle cx="%d" cy="%d" r="3.5" fill="%s"/>' % (px + 13, py + 19, p["accent"]),
+            '      <text x="%d" y="%d">%s</text>' % (px + 24, py + 24, esc(title)),
+        ])
+    out.extend([
+        '      <rect x="820" y="350" width="272" height="36" rx="9" fill="%s" stroke="%s"/>' % (t["pill_bg"], p["accent"]),
+        '      <text x="956" y="373" text-anchor="middle" font-size="15" font-weight="600" fill="%s">AI Systems \u00b7 184+ OSS PRs</text>' % t["text"],
+        "    </g>",
+        "  </g>",
+        '  <rect x="1" y="1" width="1198" height="418" rx="16" fill="none" stroke="%s"/>' % t["border"],
+        "</svg>",
+    ])
+    return "\n".join(out) + "\n"
+
+
+def ai_card_svg(item, p):
+    height = 98
+    tag_color = p["accent"] if item.get("accent_tag") else p["muted"]
+    body = (
+        '  <rect x="0" y="0" width="%d" height="90" rx="14" fill="%s" stroke="%s"/>\n'
+        '  <rect x="18" y="20" width="5" height="50" rx="2.5" fill="%s"/>\n'
+        '  <text x="38" y="32" font-family="%s" font-size="22" font-weight="600" fill="%s">%s</text>\n'
+        '  <text x="38" y="54" font-family="%s" font-size="16" fill="%s">%s</text>\n'
+        '  <text x="38" y="75" font-family="%s" font-size="16" fill="%s">%s</text>\n'
+        '  <text x="%d" y="32" text-anchor="end" font-family="%s" font-size="16" font-weight="600" fill="%s">%s</text>\n'
+        % (WIDTH, p["panel"], p["border"],
+           p["accent"] if item.get("accent_tag") else p["muted"],
+           SANS, p["text"], esc(item["name"]),
+           SANS, p["muted"], esc(item["chips"]),
+           SANS, p["text"], esc(item["blurb"]),
+           WIDTH - 24, SANS, tag_color, esc(item["tag"]))
+    )
+    return (
+        svg_open(height, "%s. %s" % (item["name"], item["blurb"]))
+        + body
+        + "</svg>\n"
+    )
+
+
 def status_bar(p):
     height = CHIP_H + 8
-    out = svg_open(height, "Minsk, BY. 3rd-year CS at BSUIR. Open to iOS internships.")
+    out = svg_open(height, "Minsk, BY. AI Engineer. 4 App Store Apps. 184+ OSS PRs. BSUIR 2027.")
     x = 0
     for label, accent in STATUS:
         block, w = chip(x, 4, label, p, accent)
@@ -241,9 +414,13 @@ def main():
     os.makedirs(assets, exist_ok=True)
 
     for theme, p in PALETTES.items():
+        write(os.path.join(assets, "hero-%s.svg" % theme), hero_svg(theme, p))
         for slug, title in SECTIONS.items():
             write(os.path.join(assets, "sec-%s-%s.svg" % (slug, theme)),
                   section_header(title, p))
+        for item in AI_SYSTEMS:
+            write(os.path.join(assets, "ai-%s-%s.svg" % (item["slug"], theme)),
+                  ai_card_svg(item, p))
         write(os.path.join(assets, "status-%s.svg" % theme), status_bar(p))
         write(os.path.join(assets, "stack-%s.svg" % theme), stack_board(p))
         for slug, label in BADGES:

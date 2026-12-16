@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 98" width="1200" height="98" role="img" aria-label="Grounded Analytics Workbench. Chat-first enterprise BI workbench: strict Fact Grounding, read-only Postgres MCP agent, PDF/DOCX/PPTX &amp; Mermaid.">
+  <rect x="0" y="0" width="1200" height="90" rx="14" fill="#F0F0F3" stroke="#D8D8DC"/>
+  <rect x="18" y="20" width="5" height="50" rx="2.5" fill="#F05138"/>
+  <text x="38" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#262626">Grounded Analytics Workbench</text>
+  <text x="38" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#6E6E73">FastAPI · React / TypeScript · MCP · Docker Compose · 257+ tests</text>
+  <text x="38" y="75" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#262626">Chat-first enterprise BI workbench: strict Fact Grounding, read-only Postgres MCP agent, PDF/DOCX/PPTX &amp; Mermaid.</text>
+  <text x="1176" y="32" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#F05138">Production</text>
+</svg>

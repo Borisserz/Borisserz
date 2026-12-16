@@ -722,7 +722,7 @@ def app_card_svg(app, p):
 
 
 def write_oss(data, assets):
-    rows = data["external"][:8]
+    rows = data["external"][:6]
     merges = data.get("latest_merges") or []
     hidden = len(data["external"]) - len(rows)
     clear_stale_oss_rows(assets)
