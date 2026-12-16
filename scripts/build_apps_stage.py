@@ -19,66 +19,76 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
 ASSETS = os.path.join(ROOT, "assets")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
-WT_URL = "https://raw.githubusercontent.com/Borisserz/WorkoutTracker/main/Screenshots/04_muscle_recovery.png"
-WT_CACHE = "/tmp/check_WT_muscle.png"
+WT_URL = "https://raw.githubusercontent.com/Borisserz/WorkoutTracker/main/Screenshots/05_ai_coach.png"
+WT_CACHE = "/tmp/app_candidates/wt/05_ai_coach.png"
 
 APPS_DATA = [
     {
         "name": "WorkoutTracker",
-        "meta": "Core ML · watchOS · 5.0 Rated",
+        "meta": "AI Coach · Core ML · v2.0",
         "path": WT_CACHE,
-        "crop_wt": True,
-        "glow": "rgba(52, 211, 153, 0.22)",
+        "crop": (100, 514, 659, 1650),
+        "pad_bottom_bg": (0, 0, 0),
+        "glow": "rgba(139, 92, 246, 0.22)",
         "lift": False,
         "add_island": False,
     },
     {
         "name": "FoodTracker",
-        "meta": "Vertex AI · 7 Locales · v2.1",
-        "path": "/Users/borisserzhanovich/projects/FoodTracker/Screenshots/1_home.png",
-        "crop_wt": False,
-        "glow": "rgba(240, 81, 56, 0.20)",
+        "meta": "AI Vision Scanner · v2.1",
+        "path": "/Users/borisserzhanovich/projects/FoodTracker/Screenshots/AppStore/02_smart_scanner.png",
+        "crop": (184, 720, 1136, 2652),
+        "pad_bottom_bg": (10, 10, 13),
+        "glow": "rgba(16, 185, 129, 0.22)",
         "lift": True,
         "add_island": False,
     },
     {
         "name": "FitRPG",
-        "meta": "Vision PvP · Firebase · v2.1",
-        "path": "/Users/borisserzhanovich/projects/rpg-fitness/marketing/app-store-screenshots/public/screenshots/apple/iphone/en/04-arena.png",
-        "crop_wt": False,
-        "glow": "rgba(45, 212, 191, 0.22)",
+        "meta": "World Boss · Vision PvP · v2.1",
+        "path": "/Users/borisserzhanovich/projects/rpg-fitness/marketing/app-store-screenshots/public/screenshots/apple/iphone/en/09-worldboss.png",
+        "crop": None,
+        "pad_bottom_bg": None,
+        "glow": "rgba(240, 81, 56, 0.22)",
         "lift": True,
         "add_island": False,
     },
     {
         "name": "Yoga Coach",
-        "meta": "Real-time Pose · SwiftData",
-        "path": "/Users/borisserzhanovich/projects/Yoga1/docs/qa-screenshots/11_today_after_icons.png",
-        "crop_wt": False,
+        "meta": "Camera Pose Coach · Vision",
+        "path": "/Users/borisserzhanovich/projects/Yoga1/docs/app-store-screenshots/iphone-6.9/08-pose-guide.png",
+        "crop": (96, 516, 1224, 2796),
+        "pad_bottom_bg": (3, 3, 6),
         "glow": "rgba(56, 189, 248, 0.22)",
         "lift": False,
-        "add_island": True,
+        "add_island": False,
     },
 ]
 
 
 def prepare_screen_data_uri(spec, target_w=340, target_h=736):
-    if spec["crop_wt"]:
-        if not os.path.exists(spec["path"]):
-            urllib.request.urlretrieve(WT_URL, spec["path"])
-        im = Image.open(spec["path"]).convert("RGB")
-        cropped = im.crop((80, 508, 679, 1650))
+    if spec["path"] == WT_CACHE and not os.path.exists(spec["path"]):
+        os.makedirs(os.path.dirname(spec["path"]), exist_ok=True)
+        urllib.request.urlretrieve(WT_URL, spec["path"])
+
+    im = Image.open(spec["path"]).convert("RGB")
+    if spec["crop"] is not None:
+        cropped = im.crop(spec["crop"])
         scaled_h = int(round(cropped.height * (target_w / cropped.width)))
-        resized = cropped.resize((target_w, scaled_h), Image.Resampling.LANCZOS)
-        canvas = Image.new("RGB", (target_w, target_h), (12, 13, 16))
-        canvas.paste(resized, (0, 0))
-        d = ImageDraw.Draw(canvas)
-        ind_w = 114
-        ix = (target_w - ind_w) // 2
-        d.rounded_rectangle((ix, target_h - 14, ix + ind_w, target_h - 10), radius=2, fill=(210, 214, 222))
-        screen = canvas
+        if scaled_h < target_h:
+            resized = cropped.resize((target_w, scaled_h), Image.Resampling.LANCZOS)
+            canvas = Image.new("RGB", (target_w, target_h), spec["pad_bottom_bg"] or (10, 10, 13))
+            canvas.paste(resized, (0, 0))
+            d = ImageDraw.Draw(canvas)
+            # Only draw a synthetic home bar when the cropped poster lacks one near the bottom.
+            if target_h - scaled_h > 22:
+                ind_w = 114
+                ix = (target_w - ind_w) // 2
+                d.rounded_rectangle((ix, target_h - 14, ix + ind_w, target_h - 10), radius=2, fill=(210, 214, 222))
+            screen = canvas
+        else:
+            screen = ImageOps.fit(cropped, (target_w, target_h), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
     else:
-        im = Image.open(spec["path"]).convert("RGB")
         screen = ImageOps.fit(im, (target_w, target_h), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
 
     buf = io.BytesIO()
@@ -91,21 +101,21 @@ def build_html(theme, screens):
     is_dark = theme == "dark"
     outer_bg = "#0D1117" if is_dark else "#FFFFFF"
     card_bg = (
-        "radial-gradient(ellipse at 50% 52%, #172033 0%, #101521 70%, #0E131D 100%)"
+        "radial-gradient(ellipse at 50% 52%, #292A30 0%, #1F1F24 72%, #1B1B1F 100%)"
         if is_dark
-        else "linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)"
+        else "linear-gradient(180deg, #FFFFFF 0%, #F7F7F9 100%)"
     )
-    card_border = "#242E42" if is_dark else "#CBD5E1"
-    hdr_border = "#1F293D" if is_dark else "#E2E8F0"
-    title_col = "#F8FAFC" if is_dark else "#0F172A"
-    sub_col = "#94A3B8" if is_dark else "#475569"
-    pill_bg = "rgba(240, 81, 56, 0.14)" if is_dark else "rgba(224, 62, 36, 0.09)"
-    pill_col = "#FF7A63" if is_dark else "#D9381E"
-    pill_border = "rgba(240, 81, 56, 0.30)" if is_dark else "rgba(224, 62, 36, 0.24)"
+    card_border = "#3B3B41" if is_dark else "#D8D8DC"
+    hdr_border = "#3B3B41" if is_dark else "#E1E1E5"
+    title_col = "#DFDFE0" if is_dark else "#262626"
+    sub_col = "#8E8E93" if is_dark else "#6E6E73"
+    pill_bg = "rgba(240, 81, 56, 0.14)" if is_dark else "rgba(240, 81, 56, 0.10)"
+    pill_col = "#FF7A62" if is_dark else "#D9381E"
+    pill_border = "rgba(240, 81, 56, 0.32)" if is_dark else "rgba(240, 81, 56, 0.25)"
     rim_bg = (
-        "linear-gradient(145deg, #647087 0%, #394152 45%, #525D73 100%)"
+        "linear-gradient(145deg, #646670 0%, #3A3B42 45%, #52545E 100%)"
         if is_dark
-        else "linear-gradient(145deg, #94A3B8 0%, #475569 48%, #64748B 100%)"
+        else "linear-gradient(145deg, #9497A1 0%, #4E515C 48%, #6D707B 100%)"
     )
     phone_shadow = (
         "0 22px 42px -10px rgba(0,0,0,0.72), 0 4px 12px rgba(0,0,0,0.45)"

@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 36" width="164" height="36" role="img" aria-label="LinkedIn (Profile)">
-  <title>LinkedIn (Profile)</title>
-  <rect x="0.75" y="0.75" width="162.5" height="34.5" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.25"/>
-  <circle cx="16" cy="18" r="3.5" fill="#0D9488"/>
-  <text x="28" y="22.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="650" fill="#0F172A">LinkedIn</text>
-  <text x="89" y="22.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#64748B">·</text>
-  <text x="98" y="22.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#475569">Profile ↗</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 131 44" width="131" height="44" role="img" aria-label="LinkedIn">
+  <title>LinkedIn</title>
+  <rect x="0.5" y="0.5" width="130" height="43" rx="11" fill="#F0F0F3" stroke="#D8D8DC"/>
+  <circle cx="18" cy="22" r="4" fill="#F05138"/>
+  <text x="32" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">LinkedIn</text>
 </svg>

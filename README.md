@@ -1,47 +1,213 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.gif">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.gif">
-    <img src="./assets/hero-dark.gif" width="100%" alt="Boris Serzhanovich — Applied AI Engineer and Native iOS Developer. 4 App Store apps, 184 merged OSS PRs, 480+ automated tests, 31 ADRs.">
-  </picture>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
+  <img src="./assets/hero-dark.svg" width="100%" alt="Boris Serzhanovich, AI engineer and native iOS developer. An Xcode window declares a SwiftUI view next to a preview canvas listing LLM &amp; RAG Systems, WorkoutTracker and FoodTracker.">
+</picture>
+
+**AI Engineer &amp; Native iOS Developer**, CS student at BSUIR in Minsk. I build production LLM/RAG systems, document intelligence pipelines, and MCP agents in Python — alongside four native SwiftUI apps shipped on the App Store.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/status-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/status-light.svg">
+  <img src="./assets/status-dark.svg" width="100%" alt="Minsk, BY. BSUIR CS '27. AI Engineer with 4 App Store apps.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/sec-activity-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/sec-activity-light.svg">
+  <img src="./assets/sec-activity-dark.svg" width="100%" alt="Activity">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/activity-dark.svg?v=202612161612">
+  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/activity-light.svg?v=202612161612">
+  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/activity-dark.svg?v=202612161612" width="100%" alt="Contribution counters, streaks and a breakdown of languages by bytes of code.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@output/github-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@output/github-snake-light.svg">
+  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@output/github-snake-dark.svg" width="100%" alt="A snake eating its way through the contribution calendar.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/sec-apps-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/sec-apps-light.svg">
+  <img src="./assets/sec-apps-dark.svg" width="100%" alt="Shipped apps">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/apps-stage-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/apps-stage-light.png">
+  <img src="./assets/apps-stage-dark.png" width="100%" alt="Shipped on the App Store: WorkoutTracker, FoodTracker, FitRPG, and Yoga Coach.">
+</picture>
+
+<!-- apps:start -->
+<a href="https://apps.apple.com/us/app/ai-workout-coach-gym-tracker/id6774895106">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/app-workouttracker-dark.svg?v=202612161612">
+  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/app-workouttracker-light.svg?v=202612161612">
+  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/app-workouttracker-dark.svg?v=202612161612" width="100%" alt="WorkoutTracker">
+</picture>
+</a>
+<a href="https://apps.apple.com/us/app/foodtracker-ai-macro-tracker/id6778506345">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/app-foodtracker-dark.svg?v=202612161612">
+  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/app-foodtracker-light.svg?v=202612161612">
+  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/app-foodtracker-dark.svg?v=202612161612" width="100%" alt="FoodTracker">
+</picture>
+</a>
+<a href="https://apps.apple.com/us/app/fitrpg-fitness-workout-rpg/id6785639478">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/app-fitrpg-dark.svg?v=202612161612">
+  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/app-fitrpg-light.svg?v=202612161612">
+  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/app-fitrpg-dark.svg?v=202612161612" width="100%" alt="FitRPG">
+</picture>
+</a>
+<a href="https://apps.apple.com/us/app/yoga-coach-relax/id6795662863">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/app-yoga-dark.svg?v=202612161612">
+  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/app-yoga-light.svg?v=202612161612">
+  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/app-yoga-dark.svg?v=202612161612" width="100%" alt="Yoga">
+</picture>
+</a>
+<a href="https://github.com/Borisserz/Stepper">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/app-stepper-dark.svg?v=202612161612">
+  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/app-stepper-light.svg?v=202612161612">
+  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/app-stepper-dark.svg?v=202612161612" width="100%" alt="Stepper">
+</picture>
+</a>
+<!-- apps:end -->
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/sec-open-source-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/sec-open-source-light.svg">
+  <img src="./assets/sec-open-source-dark.svg" width="100%" alt="Open source">
+</picture>
+
+<!-- oss:start -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-caption-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-caption-light.svg">
+  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-caption-dark.svg" width="100%" alt="Pull requests to repositories I do not own">
+</picture>
+<a href="https://github.com/OneBusAway/onebusaway-ios">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-repo-00-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-repo-00-light.svg">
+  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-repo-00-dark.svg" width="100%" alt="OneBusAway/onebusaway-ios">
+</picture>
+</a>
+<a href="https://github.com/iliyami/MacSai">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-repo-01-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-repo-01-light.svg">
+  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-repo-01-dark.svg" width="100%" alt="iliyami/MacSai">
+</picture>
+</a>
+<a href="https://github.com/chattymin/PokeTokenBar">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-repo-02-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-repo-02-light.svg">
+  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-repo-02-dark.svg" width="100%" alt="chattymin/PokeTokenBar">
+</picture>
+</a>
+<a href="https://github.com/vorssaint/vorssaint-utils">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-repo-03-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-repo-03-light.svg">
+  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-repo-03-dark.svg" width="100%" alt="vorssaint/vorssaint-utils">
+</picture>
+</a>
+<a href="https://github.com/Chuloo/mural">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-repo-04-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-repo-04-light.svg">
+  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-repo-04-dark.svg" width="100%" alt="Chuloo/mural">
+</picture>
+</a>
+<a href="https://github.com/steipete/CodexBar">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-repo-05-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-repo-05-light.svg">
+  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-repo-05-dark.svg" width="100%" alt="steipete/CodexBar">
+</picture>
+</a>
+<a href="https://github.com/iina/iina">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-repo-06-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-repo-06-light.svg">
+  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-repo-06-dark.svg" width="100%" alt="iina/iina">
+</picture>
+</a>
+<a href="https://github.com/StanfordSpezi/SpeziFirebase">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-repo-07-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-repo-07-light.svg">
+  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-repo-07-dark.svg" width="100%" alt="StanfordSpezi/SpeziFirebase">
+</picture>
+</a>
+<a href="https://github.com/search?q=is%3Apr%20author%3ABorisserz%20-user%3ABorisserz&amp;type=pullrequests">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-more-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-more-light.svg">
+  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-more-dark.svg" width="100%" alt="and 13 more">
+</picture>
+</a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-merges-caption-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-merges-caption-light.svg">
+  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-merges-caption-dark.svg" width="100%" alt="Latest merges">
+</picture>
+<a href="https://github.com/StanfordSpezi/SpeziFirebase">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-merge-00-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-merge-00-light.svg">
+  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-merge-00-dark.svg" width="100%" alt="StanfordSpezi/SpeziFirebase#64">
+</picture>
+</a>
+<a href="https://github.com/iliyami/MacSai">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-merge-01-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-merge-01-light.svg">
+  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-merge-01-dark.svg" width="100%" alt="iliyami/MacSai#234">
+</picture>
+</a>
+<a href="https://github.com/iliyami/MacSai">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-merge-02-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-merge-02-light.svg">
+  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/oss-merge-02-dark.svg" width="100%" alt="iliyami/MacSai#232">
+</picture>
+</a>
+<!-- oss:end -->
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/sec-stack-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/sec-stack-light.svg">
+  <img src="./assets/sec-stack-dark.svg" width="100%" alt="Stack">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg">
+  <img src="./assets/stack-dark.svg" width="100%" alt="AI and Data, iOS, Backend, Patterns, Web and tooling stack.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/sec-contact-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/sec-contact-light.svg">
+  <img src="./assets/sec-contact-dark.svg" width="100%" alt="Contact">
+</picture>
+
+<a href="https://t.me/borisserz"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badge-telegram-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badge-telegram-light.svg"><img src="./assets/badge-telegram-dark.svg" height="44" alt="Telegram"></picture></a> <a href="https://www.linkedin.com/in/boris-serzhanovich-87b95b296"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badge-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badge-linkedin-light.svg"><img src="./assets/badge-linkedin-dark.svg" height="44" alt="LinkedIn"></picture></a> <a href="https://apps.apple.com/us/developer/barys-serzhanovich/id6774895109"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badge-appstore-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badge-appstore-light.svg"><img src="./assets/badge-appstore-dark.svg" height="44" alt="App Store"></picture></a>
 
 <p align="center">
-  <a href="https://apps.apple.com/us/developer/barys-serzhanovich/id6774895109"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/apps-stage-dark.png"><source media="(prefers-color-scheme: light)" srcset="./assets/apps-stage-light.png"><img src="./assets/apps-stage-dark.png" width="100%" alt="Shipped on the App Store: WorkoutTracker, FoodTracker, FitRPG, Yoga Coach"></picture></a>
+  <img src="https://komarev.com/ghpvc/?username=Borisserz&style=flat-square&color=F05138&label=Profile+views" alt="Profile views">
 </p>
 
-<p align="center">
-  <a href="https://apps.apple.com/us/app/ai-workout-coach-gym-tracker/id6774895106"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pill-workouttracker-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/pill-workouttracker-light.svg"><img src="./assets/pill-workouttracker-dark.svg" height="36" alt="WorkoutTracker on the App Store"></picture></a>&nbsp;&nbsp;<a href="https://apps.apple.com/us/app/foodtracker-ai-macro-tracker/id6778506345"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pill-foodtracker-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/pill-foodtracker-light.svg"><img src="./assets/pill-foodtracker-dark.svg" height="36" alt="FoodTracker on the App Store"></picture></a>&nbsp;&nbsp;<a href="https://apps.apple.com/us/app/fitrpg-fitness-workout-rpg/id6785639478"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pill-fitrpg-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/pill-fitrpg-light.svg"><img src="./assets/pill-fitrpg-dark.svg" height="36" alt="FitRPG on the App Store"></picture></a>&nbsp;&nbsp;<a href="https://apps.apple.com/us/app/yoga-coach-relax/id6795662863"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pill-yoga-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/pill-yoga-light.svg"><img src="./assets/pill-yoga-dark.svg" height="36" alt="Yoga Coach on the App Store"></picture></a>
-</p>
+<sub>The activity and open-source cards above are regenerated daily by a GitHub Action straight from the GitHub API, so nothing on this page depends on a third-party badge service staying online.</sub>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/bento-light.svg">
-    <img src="./assets/bento-dark.svg" width="100%" alt="AI and Backend Systems alongside 184+ merged open-source pull requests.">
-  </picture>
-</p>
-
-<p align="center">
-  <a href="https://github.com/Borisserz/prototip"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pill-prototip-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/pill-prototip-light.svg"><img src="./assets/pill-prototip-dark.svg" height="36" alt="prototip NL-to-SQL BI repository"></picture></a>&nbsp;&nbsp;<a href="https://github.com/Borisserz/ios-interview-questions"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pill-interview-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/pill-interview-light.svg"><img src="./assets/pill-interview-dark.svg" height="36" alt="ios-interview-questions repository"></picture></a>&nbsp;&nbsp;<a href="https://github.com/OneBusAway/onebusaway-ios"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pill-onebusaway-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/pill-onebusaway-light.svg"><img src="./assets/pill-onebusaway-dark.svg" height="36" alt="OneBusAway iOS contributions"></picture></a>&nbsp;&nbsp;<a href="https://github.com/search?q=is%3Apr%20author%3ABorisserz%20-user%3ABorisserz&type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pill-allprs-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/pill-allprs-light.svg"><img src="./assets/pill-allprs-dark.svg" height="36" alt="All external pull requests by Borisserz"></picture></a>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/activity-light.svg">
-    <img src="./assets/activity-dark.svg" width="100%" alt="Engineering telemetry, language distribution, and 52-week 3D contribution skyline.">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg">
-    <img src="./assets/stack-dark.svg" width="100%" alt="Technical Stack: AI and Backend, Apple Platforms, Web and Tooling.">
-  </picture>
-</p>
-
-<p align="center">
-  <a href="https://t.me/borisserz"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badge-telegram-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badge-telegram-light.svg"><img src="./assets/badge-telegram-dark.svg" height="36" alt="Telegram @borisserz"></picture></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/boris-serzhanovich-87b95b296"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badge-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badge-linkedin-light.svg"><img src="./assets/badge-linkedin-dark.svg" height="36" alt="LinkedIn Boris Serzhanovich"></picture></a>&nbsp;&nbsp;<a href="https://apps.apple.com/us/developer/barys-serzhanovich/id6774895109"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badge-appstore-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badge-appstore-light.svg"><img src="./assets/badge-appstore-dark.svg" height="36" alt="App Store Developer Page"></picture></a>&nbsp;&nbsp;<a href="mailto:barys.serzhanovich@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badge-email-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badge-email-light.svg"><img src="./assets/badge-email-dark.svg" height="36" alt="Email barys.serzhanovich@gmail.com"></picture></a>
-</p>
+<!-- streak: 2026-07-12 -->
+<!-- streak: 2026-07-20 -->
