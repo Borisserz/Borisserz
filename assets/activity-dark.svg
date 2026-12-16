@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 426" width="1200" height="426" role="img" aria-label="3,223 contributions in the last year, 51 day longest streak, 184 merged OSS PRs, top language Swift.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 426" width="1200" height="426" role="img" aria-label="3,225 contributions in the last year, 51 day longest streak, 184 merged OSS PRs, top language Swift.">
   <title>Engineering Telemetry</title>
   <rect x="0.75" y="0.75" width="1198.5" height="424.5" rx="20" fill="#101521" stroke="#242E42" stroke-width="1.5"/>
   <text x="32" y="39" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="750" letter-spacing="-0.3" fill="#F8FAFC">Engineering Telemetry</text>
   <text x="1168" y="39" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#94A3B8">Last 52 weeks · Synced daily via GitHub API</text>
   <rect x="32" y="54" width="1136" height="1" fill="#1F293D"/>
-  <text x="32" y="103" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="33" font-weight="800" letter-spacing="-0.8" fill="#F8FAFC">3,223</text>
+  <text x="32" y="103" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="33" font-weight="800" letter-spacing="-0.8" fill="#F8FAFC">3,225</text>
   <text x="32" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#94A3B8">Contributions (12 mo)</text>
   <rect x="316" y="72" width="1" height="56" fill="#1F293D"/>
   <text x="338" y="103" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="33" font-weight="800" letter-spacing="-0.8" fill="#F05138">51 days</text>
@@ -17,19 +17,19 @@
   <text x="906" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#94A3B8">Owned repositories</text>
   <clipPath id="lang-clip"><rect x="32" y="148" width="1136" height="12" rx="6"/></clipPath>
   <g clip-path="url(#lang-clip)">
-    <rect x="32.0" y="148" width="587.3" height="12" fill="#F05138"/>
-    <rect x="618.3" y="148" width="219.7" height="12" fill="#3178C6"/>
-    <rect x="837.0" y="148" width="218.7" height="12" fill="#3572A5"/>
-    <rect x="1054.7" y="148" width="38.2" height="12" fill="#F1E05A"/>
-    <rect x="1091.9" y="148" width="35.5" height="12" fill="#663399"/>
-    <rect x="1126.4" y="148" width="41.6" height="12" fill="#1F293D"/>
+    <rect x="32.0" y="148" width="586.2" height="12" fill="#F05138"/>
+    <rect x="617.2" y="148" width="220.4" height="12" fill="#3572A5"/>
+    <rect x="836.6" y="148" width="219.3" height="12" fill="#3178C6"/>
+    <rect x="1054.9" y="148" width="38.1" height="12" fill="#F1E05A"/>
+    <rect x="1092.0" y="148" width="35.4" height="12" fill="#663399"/>
+    <rect x="1126.5" y="148" width="41.5" height="12" fill="#1F293D"/>
   </g>
   <circle cx="37" cy="182" r="4.5" fill="#F05138"/>
-  <text x="48" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F8FAFC">Swift 51.6%</text>
-  <circle cx="163" cy="182" r="4.5" fill="#3178C6"/>
-  <text x="174" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F8FAFC">TypeScript 19.2%</text>
-  <circle cx="325" cy="182" r="4.5" fill="#3572A5"/>
-  <text x="336" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F8FAFC">Python 19.2%</text>
+  <text x="48" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F8FAFC">Swift 51.5%</text>
+  <circle cx="163" cy="182" r="4.5" fill="#3572A5"/>
+  <text x="174" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F8FAFC">Python 19.3%</text>
+  <circle cx="299" cy="182" r="4.5" fill="#3178C6"/>
+  <text x="310" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F8FAFC">TypeScript 19.2%</text>
   <circle cx="461" cy="182" r="4.5" fill="#F1E05A"/>
   <text x="472" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F8FAFC">JavaScript 3.3%</text>
   <circle cx="614" cy="182" r="4.5" fill="#663399"/>
