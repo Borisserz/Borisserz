@@ -1,262 +1,296 @@
 #!/usr/bin/env python3
-"""Builds the 2x Retina 4-iPhone Titanium showcase stage (dark & light PNGs).
+"""Renders the 2x Retina 4-iPhone Studio Showcase via Headless Google Chrome.
 
-Inputs are the four shipped App Store product screenshots. Output files live in
-assets/apps-stage-dark.png and assets/apps-stage-light.png (2400x940).
+Outputs assets/apps-stage-dark.png and assets/apps-stage-light.png (2400x1000)
+with native macOS SF Pro typography, multi-stop titanium bezels, realistic
+studio elevation shadows, and self-contained sentence-case header.
 """
 
+import base64
+import io
 import os
+import shutil
+import subprocess
+import tempfile
 import urllib.request
-from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageOps
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
 ASSETS = os.path.join(ROOT, "assets")
-
-STAGE_W = 2400
-STAGE_H = 940
+CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 WT_URL = "https://raw.githubusercontent.com/Borisserz/WorkoutTracker/main/Screenshots/04_muscle_recovery.png"
 WT_CACHE = "/tmp/check_WT_muscle.png"
 
-SCREENS = [
+APPS_DATA = [
     {
         "name": "WorkoutTracker",
-        "subtitle": "5.0 Rated  \u00b7  Core ML  \u00b7  watchOS",
+        "meta": "Core ML · watchOS · 5.0 Rated",
         "path": WT_CACHE,
         "crop_wt": True,
-        "glow": (52, 211, 153),
-        "lift": 0,
+        "glow": "rgba(52, 211, 153, 0.22)",
+        "lift": False,
+        "add_island": False,
     },
     {
         "name": "FoodTracker",
-        "subtitle": "v2.1  \u00b7  7 Locales  \u00b7  Vertex AI",
+        "meta": "Vertex AI · 7 Locales · v2.1",
         "path": "/Users/borisserzhanovich/projects/FoodTracker/Screenshots/1_home.png",
         "crop_wt": False,
-        "glow": (240, 81, 56),
-        "lift": 16,
+        "glow": "rgba(240, 81, 56, 0.20)",
+        "lift": True,
+        "add_island": False,
     },
     {
         "name": "FitRPG",
-        "subtitle": "v2.1  \u00b7  Vision PvP  \u00b7  Firebase",
+        "meta": "Vision PvP · Firebase · v2.1",
         "path": "/Users/borisserzhanovich/projects/rpg-fitness/marketing/app-store-screenshots/public/screenshots/apple/iphone/en/04-arena.png",
         "crop_wt": False,
-        "glow": (45, 212, 191),
-        "lift": 16,
+        "glow": "rgba(45, 212, 191, 0.22)",
+        "lift": True,
+        "add_island": False,
     },
     {
         "name": "Yoga Coach",
-        "subtitle": "Real-time Pose  \u00b7  SwiftData",
+        "meta": "Real-time Pose · SwiftData",
         "path": "/Users/borisserzhanovich/projects/Yoga1/docs/qa-screenshots/11_today_after_icons.png",
         "crop_wt": False,
-        "glow": (34, 211, 238),
-        "lift": 0,
+        "glow": "rgba(56, 189, 248, 0.22)",
+        "lift": False,
+        "add_island": True,
     },
 ]
 
-THEMES = {
-    "dark": {
-        "bg": (13, 17, 23, 0),
-        "panel": (19, 23, 34, 255),
-        "border": (36, 43, 61, 255),
-        "text": (240, 244, 248, 255),
-        "muted": (139, 149, 168, 255),
-        "accent": (240, 81, 56, 255),
-        "ti_outer": (78, 86, 104, 255),
-        "ti_inner": (38, 42, 54, 255),
-        "bezel": (12, 13, 16, 255),
-        "shadow_alpha": 135,
-        "glow_alpha": 42,
-    },
-    "light": {
-        "bg": (255, 255, 255, 0),
-        "panel": (246, 248, 250, 255),
-        "border": (216, 222, 228, 255),
-        "text": (17, 24, 39, 255),
-        "muted": (75, 85, 99, 255),
-        "accent": (217, 65, 40, 255),
-        "ti_outer": (162, 170, 182, 255),
-        "ti_inner": (110, 118, 130, 255),
-        "bezel": (18, 20, 24, 255),
-        "shadow_alpha": 58,
-        "glow_alpha": 26,
-    },
-}
 
-
-def load_font(size, bold=False):
-    candidates = [
-        ("/System/Library/Fonts/HelveticaNeue.ttc", 1 if bold else 0),
-        ("/System/Library/Fonts/Supplemental/PTSans.ttc", 4 if bold else 0),
-        ("/System/Library/Fonts/SFNS.ttf", 0),
-    ]
-    for path, idx in candidates:
-        if os.path.exists(path):
-            try:
-                return ImageFont.truetype(path, size, index=idx)
-            except Exception:
-                try:
-                    return ImageFont.truetype(path, size)
-                except Exception:
-                    continue
-    return ImageFont.load_default()
-
-
-def rounded_mask(size, radius):
-    mask = Image.new("L", size, 0)
-    d = ImageDraw.Draw(mask)
-    d.rounded_rectangle((0, 0, size[0] - 1, size[1] - 1), radius=radius, fill=255)
-    return mask
-
-
-def prepare_wt_screen(path, target_w, target_h):
-    if not os.path.exists(path):
-        urllib.request.urlretrieve(WT_URL, path)
-    im = Image.open(path).convert("RGB")
-    # Inner screen bounds verified from 759x1650 marketing mockup: x=80..679, y=508..1650
-    cropped = im.crop((80, 508, 679, 1650))
-    scaled_h = int(round(cropped.height * (target_w / cropped.width)))
-    resized = cropped.resize((target_w, scaled_h), Image.Resampling.LANCZOS)
-    canvas = Image.new("RGB", (target_w, target_h), (12, 13, 16))
-    canvas.paste(resized, (0, 0))
-    # Subtle bottom gradient blend into OLED frame
-    return canvas
-
-
-def prepare_screen(spec, target_w, target_h):
+def prepare_screen_data_uri(spec, target_w=340, target_h=736):
     if spec["crop_wt"]:
-        return prepare_wt_screen(spec["path"], target_w, target_h)
-    im = Image.open(spec["path"]).convert("RGB")
-    return ImageOps.fit(im, (target_w, target_h), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
+        if not os.path.exists(spec["path"]):
+            urllib.request.urlretrieve(WT_URL, spec["path"])
+        im = Image.open(spec["path"]).convert("RGB")
+        cropped = im.crop((80, 508, 679, 1650))
+        scaled_h = int(round(cropped.height * (target_w / cropped.width)))
+        resized = cropped.resize((target_w, scaled_h), Image.Resampling.LANCZOS)
+        canvas = Image.new("RGB", (target_w, target_h), (12, 13, 16))
+        canvas.paste(resized, (0, 0))
+        d = ImageDraw.Draw(canvas)
+        ind_w = 114
+        ix = (target_w - ind_w) // 2
+        d.rounded_rectangle((ix, target_h - 14, ix + ind_w, target_h - 10), radius=2, fill=(210, 214, 222))
+        screen = canvas
+    else:
+        im = Image.open(spec["path"]).convert("RGB")
+        screen = ImageOps.fit(im, (target_w, target_h), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
+
+    buf = io.BytesIO()
+    screen.save(buf, format="PNG")
+    b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+    return f"data:image/png;base64,{b64}"
 
 
-def draw_phone(screen_img, theme_cfg, has_island=True):
-    scr_w, scr_h = screen_img.size
-    bezel_pad = 12
-    frame_pad = 4
-    total_w = scr_w + 2 * (bezel_pad + frame_pad)
-    total_h = scr_h + 2 * (bezel_pad + frame_pad)
-
-    phone = Image.new("RGBA", (total_w, total_h), (0, 0, 0, 0))
-    d = ImageDraw.Draw(phone)
-
-    # Outer titanium rim + inner black glass bezel
-    d.rounded_rectangle((0, 0, total_w - 1, total_h - 1), radius=54, fill=theme_cfg["ti_outer"])
-    d.rounded_rectangle(
-        (2, 2, total_w - 3, total_h - 3),
-        radius=52,
-        fill=theme_cfg["bezel"],
-        outline=theme_cfg["ti_inner"],
-        width=2,
+def build_html(theme, screens):
+    is_dark = theme == "dark"
+    outer_bg = "#0D1117" if is_dark else "#FFFFFF"
+    card_bg = (
+        "radial-gradient(ellipse at 50% 52%, #172033 0%, #101521 70%, #0E131D 100%)"
+        if is_dark
+        else "linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)"
+    )
+    card_border = "#242E42" if is_dark else "#CBD5E1"
+    hdr_border = "#1F293D" if is_dark else "#E2E8F0"
+    title_col = "#F8FAFC" if is_dark else "#0F172A"
+    sub_col = "#94A3B8" if is_dark else "#475569"
+    pill_bg = "rgba(240, 81, 56, 0.14)" if is_dark else "rgba(224, 62, 36, 0.09)"
+    pill_col = "#FF7A63" if is_dark else "#D9381E"
+    pill_border = "rgba(240, 81, 56, 0.30)" if is_dark else "rgba(224, 62, 36, 0.24)"
+    rim_bg = (
+        "linear-gradient(145deg, #647087 0%, #394152 45%, #525D73 100%)"
+        if is_dark
+        else "linear-gradient(145deg, #94A3B8 0%, #475569 48%, #64748B 100%)"
+    )
+    phone_shadow = (
+        "0 22px 42px -10px rgba(0,0,0,0.72), 0 4px 12px rgba(0,0,0,0.45)"
+        if is_dark
+        else "0 20px 38px -10px rgba(15,23,42,0.24), 0 4px 12px rgba(15,23,42,0.10)"
     )
 
-    # Paste rounded screen
-    scr_rgba = screen_img.convert("RGBA")
-    mask = rounded_mask((scr_w, scr_h), radius=42)
-    sx = bezel_pad + frame_pad
-    sy = bezel_pad + frame_pad
-    phone.paste(scr_rgba, (sx, sy), mask)
+    devices_html = []
+    for item, uri in zip(APPS_DATA, screens):
+        lift_cls = "lifted" if item["lift"] else ""
+        island_html = '<div class="island"></div>' if item["add_island"] else ""
+        glow_style = f"background: radial-gradient(circle, {item['glow']} 0%, rgba(0,0,0,0) 70%);"
+        devices_html.append(f"""
+        <div class="col {lift_cls}">
+          <div class="glow" style="{glow_style}"></div>
+          <div class="titanium">
+            <div class="bezel">
+              <img src="{uri}" alt="{item['name']}">
+              {island_html}
+              <div class="sheen"></div>
+            </div>
+          </div>
+          <div class="app-name">{item['name']}</div>
+          <div class="app-meta">{item['meta']}</div>
+        </div>
+        """)
 
-    if not has_island:
-        # Clean subtle Dynamic Island pill matching the other devices
-        pill_w, pill_h = 84, 24
-        px = (total_w - pill_w) // 2
-        py = sy + 11
-        d.rounded_rectangle((px, py, px + pill_w, py + pill_h), radius=12, fill=(8, 9, 12, 255))
-
-    return phone
-
-
-def render_stage(theme_name, t):
-    stage = Image.new("RGBA", (STAGE_W, STAGE_H), t["bg"])
-    card = Image.new("RGBA", (STAGE_W, STAGE_H), (0, 0, 0, 0))
-    cd = ImageDraw.Draw(card)
-    cd.rounded_rectangle(
-        (2, 2, STAGE_W - 3, STAGE_H - 3),
-        radius=34,
-        fill=t["panel"],
-        outline=t["border"],
-        width=2,
-    )
-    stage.alpha_composite(card)
-
-    # Top technical bar
-    font_hdr = load_font(26, bold=True)
-    font_meta = load_font(23, bold=False)
-    font_title = load_font(28, bold=True)
-    font_sub = load_font(21, bold=False)
-
-    d = ImageDraw.Draw(stage)
-    d.ellipse((56, 46, 72, 62), fill=t["accent"])
-    d.text((88, 39), "APP STORE SHOWCASE  \u00b7  IOS & WATCHOS", font=font_hdr, fill=t["text"])
-    right_txt = "4 LIVE PRODUCTS  \u00b7  SWIFT 6  \u00b7  ON-DEVICE VISION  \u00b7  AI"
-    rw = d.textlength(right_txt, font=font_meta)
-    d.text((STAGE_W - 56 - rw, 41), right_txt, font=font_meta, fill=t["muted"])
-    d.line((56, 86, STAGE_W - 56, 86), fill=t["border"], width=2)
-
-    scr_w, scr_h = 314, 680
-    # Compute 4 evenly spaced x centers
-    margin_x = 120
-    usable_w = STAGE_W - 2 * margin_x
-    step = usable_w / 4.0
-
-    # Ambient under-glow layer
-    glow_layer = Image.new("RGBA", (STAGE_W, STAGE_H), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(glow_layer)
-    for idx, spec in enumerate(SCREENS):
-        cx = int(margin_x + step * (idx + 0.5))
-        cy = 485 - spec["lift"]
-        r, g, b = spec["glow"]
-        gd.ellipse((cx - 210, cy - 280, cx + 210, cy + 280), fill=(r, g, b, t["glow_alpha"]))
-    glow_layer = glow_layer.filter(ImageFilter.GaussianBlur(70))
-    stage.alpha_composite(glow_layer)
-
-    # Render devices + labels
-    for idx, spec in enumerate(SCREENS):
-        cx = int(margin_x + step * (idx + 0.5))
-        scr = prepare_screen(spec, scr_w, scr_h)
-        phone = draw_phone(scr, t, has_island=(spec["name"] != "Yoga Coach"))
-        if spec["crop_wt"]:
-            pd = ImageDraw.Draw(phone)
-            pw_tmp, ph_tmp = phone.size
-            ind_w, ind_h = 108, 4
-            ix = (pw_tmp - ind_w) // 2
-            iy = ph_tmp - 26
-            pd.rounded_rectangle((ix, iy, ix + ind_w, iy + ind_h), radius=2, fill=(210, 214, 222, 185))
-        pw, ph = phone.size
-        px = cx - pw // 2
-        py = 126 - spec["lift"]
-
-        # Drop shadow
-        shadow = Image.new("RGBA", (pw + 80, ph + 80), (0, 0, 0, 0))
-        sd = ImageDraw.Draw(shadow)
-        sd.rounded_rectangle(
-            (40, 48, 40 + pw, 48 + ph),
-            radius=54,
-            fill=(0, 0, 0, t["shadow_alpha"]),
-        )
-        shadow = shadow.filter(ImageFilter.GaussianBlur(22))
-        stage.alpha_composite(shadow, (px - 40, py - 32))
-        stage.alpha_composite(phone, (px, py))
-
-        # Caption below device
-        d = ImageDraw.Draw(stage)
-        label_y = 852
-        tw = d.textlength(spec["name"], font=font_title)
-        d.text((cx - tw / 2, label_y), spec["name"], font=font_title, fill=t["text"])
-        sw = d.textlength(spec["subtitle"], font=font_sub)
-        d.text((cx - sw / 2, label_y + 36), spec["subtitle"], font=font_sub, fill=t["muted"])
-
-    os.makedirs(ASSETS, exist_ok=True)
-    out_path = os.path.join(ASSETS, f"apps-stage-{theme_name}.png")
-    # Preserve clean alpha corners with compact size
-    stage.save(out_path, format="PNG", optimize=True)
-    size_kb = os.path.getsize(out_path) / 1024.0
-    print(f"wrote {out_path} ({size_kb:.1f} KB)")
+    return f"""<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+* {{ box-sizing: border-box; margin: 0; padding: 0; }}
+html, body {{
+  width: 1200px; height: 496px; overflow: hidden;
+  background: {outer_bg};
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}}
+.card {{
+  width: 1200px; height: 496px;
+  border-radius: 20px;
+  background: {card_bg};
+  border: 1.5px solid {card_border};
+  padding: 20px 34px 22px;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}}
+.hdr {{
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid {hdr_border};
+}}
+.hdr-left {{ display: flex; align-items: center; gap: 12px; }}
+.hdr-title {{
+  font-size: 20px; font-weight: 750; color: {title_col};
+  letter-spacing: -0.02em;
+}}
+.hdr-pill {{
+  font-size: 12px; font-weight: 650;
+  color: {pill_col}; background: {pill_bg};
+  border: 1px solid {pill_border};
+  padding: 3px 10px; border-radius: 12px;
+}}
+.hdr-right {{
+  font-size: 13.5px; font-weight: 500; color: {sub_col};
+  letter-spacing: -0.005em;
+}}
+.stage {{
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  align-items: end;
+  padding: 16px 10px 0;
+}}
+.col {{
+  position: relative;
+  display: flex; flex-direction: column; align-items: center;
+}}
+.col.lifted {{
+  transform: translateY(-8px);
+}}
+.glow {{
+  position: absolute;
+  width: 240px; height: 280px;
+  top: 40px; left: 50%; transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+}}
+.titanium {{
+  position: relative; z-index: 1;
+  padding: 2.5px;
+  border-radius: 30px;
+  background: {rim_bg};
+  box-shadow: {phone_shadow};
+}}
+.bezel {{
+  position: relative;
+  padding: 5.5px;
+  border-radius: 27.5px;
+  background: #0B0C0F;
+}}
+.bezel img {{
+  display: block;
+  width: 158px; height: 342px;
+  border-radius: 22px;
+  object-fit: cover;
+}}
+.island {{
+  position: absolute;
+  top: 11px; left: 50%; transform: translateX(-50%);
+  width: 42px; height: 12px;
+  border-radius: 6px;
+  background: #060709;
+}}
+.sheen {{
+  position: absolute; inset: 5.5px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 38%);
+  pointer-events: none;
+}}
+.app-name {{
+  position: relative; z-index: 1;
+  margin-top: 12px;
+  font-size: 15.5px; font-weight: 700; color: {title_col};
+  letter-spacing: -0.015em;
+}}
+.app-meta {{
+  position: relative; z-index: 1;
+  margin-top: 2px;
+  font-size: 12.5px; font-weight: 500; color: {sub_col};
+}}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="hdr">
+      <div class="hdr-left">
+        <span class="hdr-title">Shipped on the App Store</span>
+        <span class="hdr-pill">4 live iOS apps</span>
+      </div>
+      <div class="hdr-right">Swift 6 · SwiftUI · On-Device Vision · watchOS</div>
+    </div>
+    <div class="stage">
+      {''.join(devices_html)}
+    </div>
+  </div>
+</body>
+</html>
+"""
 
 
 def main():
-    for theme_name, theme_cfg in THEMES.items():
-        render_stage(theme_name, theme_cfg)
+    os.makedirs(ASSETS, exist_ok=True)
+    screens = [prepare_screen_data_uri(s) for s in APPS_DATA]
+    tmp_dir = tempfile.mkdtemp(prefix="showcase_")
+    try:
+        for theme in ("dark", "light"):
+            html_path = os.path.join(tmp_dir, f"stage_{theme}.html")
+            raw_png = os.path.join(tmp_dir, f"raw_{theme}.png")
+            with open(html_path, "w", encoding="utf-8") as fh:
+                fh.write(build_html(theme, screens))
+            subprocess.run(
+                [
+                    CHROME,
+                    "--headless",
+                    "--disable-gpu",
+                    "--hide-scrollbars",
+                    "--force-device-scale-factor=2",
+                    "--window-size=1200,496",
+                    f"--screenshot={raw_png}",
+                    f"file://{html_path}",
+                ],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            im = Image.open(raw_png).convert("RGB")
+            out_path = os.path.join(ASSETS, f"apps-stage-{theme}.png")
+            im.save(out_path, format="PNG", optimize=True)
+            kb = os.path.getsize(out_path) / 1024.0
+            print(f"wrote {out_path} ({kb:.1f} KB, size={im.size})")
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
 
 
 if __name__ == "__main__":

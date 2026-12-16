@@ -243,221 +243,295 @@ def recent_feed():
     return rows
 
 
-def svg_open(height, label):
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" '
-            'width="%d" height="%d" role="img" aria-label="%s">\n'
-            % (WIDTH, height, WIDTH, height, esc(label)))
-
-
-def tile(x, y, w, label, value, p, accent_key=None):
-    val_col = p[accent_key] if accent_key else p["text"]
-    top_bar = ""
-    if accent_key:
-        top_bar = '  <rect x="%d" y="%d" width="%d" height="3" rx="1.5" fill="%s"/>\n' % (
-            x + 18, y + 1, w - 36, p[accent_key]
-        )
+def svg_open(height, label, title=None):
+    t = title or label
     return (
-        '  <rect x="%d" y="%d" width="%d" height="104" rx="14" fill="%s" stroke="%s"/>\n'
-        '%s'
-        '  <text x="%d" y="%d" font-family="%s" font-size="16" font-weight="600" fill="%s">%s</text>\n'
-        '  <text x="%d" y="%d" font-family="%s" font-size="38" font-weight="700" '
-        'fill="%s">%s</text>\n'
-        % (x, y, w, p["panel"], p["border"],
-           top_bar,
-           x + 22, y + 36, SANS, p["muted"], esc(label),
-           x + 22, y + 84, SANS, val_col, esc(value))
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" '
+        'width="%d" height="%d" role="img" aria-label="%s">\n'
+        '  <title>%s</title>\n'
+        % (WIDTH, height, WIDTH, height, esc(label), esc(t))
     )
 
 
-def activity_card(data, p):
-    gap = 18
-    tile_w = (WIDTH - 3 * gap) // 4
-    tiles = [
-        ("Contributions (12 mo)", "{:,}".format(data["contributions"]), None),
-        ("Longest streak", "%d days" % data["longest_streak"], "accent"),
-        ("Merged OSS PRs", str(data["external_merged"]), "accent_ai"),
-        ("Own repositories", str(data["repos"]), None),
-    ]
-
-    bar_y = 104 + 44
-    legend_y = bar_y + 34
-    height = legend_y + CHIP_H + 6
-
-    summary = "%s contributions in the last year, %d day longest streak, %d merged OSS PRs, top language %s." % (
-        "{:,}".format(data["contributions"]), data["longest_streak"],
-        data["external_merged"],
-        data["languages"][0][0] if data["languages"] else "n/a")
-    out = svg_open(height, summary)
+def activity_card(data, p, theme="dark"):
+    """Unified Engineering Telemetry + Language Split + 3D Contribution Skyline."""
+    height = 426
+    summary = (
+        "%s contributions in the last year, %d day longest streak, %d merged OSS PRs, top language %s."
+        % (
+            "{:,}".format(data["contributions"]),
+            data["longest_streak"],
+            data["external_merged"],
+            data["languages"][0][0] if data["languages"] else "n/a",
+        )
+    )
+    out = svg_open(height, summary, title="Engineering Telemetry")
     out += (
-        "  <style>\n"
-        "    @keyframes barSweep { 0%, 100% { opacity: 0.92; } 50% { opacity: 1; } }\n"
-        "    .lang-bar { animation: barSweep 3.4s ease-in-out infinite; }\n"
-        "  </style>\n"
+        '  <rect x="0.75" y="0.75" width="%.1f" height="%.1f" rx="20" '
+        'fill="%s" stroke="%s" stroke-width="1.5"/>\n'
+        % (WIDTH - 1.5, height - 1.5, p["panel"], p["border"])
+    )
+    out += (
+        '  <text x="32" y="39" font-family="%s" font-size="20" font-weight="750" '
+        'letter-spacing="-0.3" fill="%s">Engineering Telemetry</text>\n'
+        '  <text x="%d" y="39" text-anchor="end" font-family="%s" font-size="13.5" '
+        'font-weight="500" fill="%s">Last 52 weeks \u00b7 Synced daily via GitHub API</text>\n'
+        '  <rect x="32" y="54" width="%d" height="1" fill="%s"/>\n'
+        % (SANS, p["text"], WIDTH - 32, SANS, p["muted"], WIDTH - 64, p["divider"])
     )
 
-    for index, (label, value, accent_key) in enumerate(tiles):
-        tx = index * (tile_w + gap)
-        # Keep right edge flush at WIDTH on the 4th tile
-        tw = WIDTH - tx if index == 3 else tile_w
-        out += tile(tx, 0, tw, label, value, p, accent_key)
+    # Row 1: 4 Editorial Stat Columns
+    stats = [
+        ("{:,}".format(data["contributions"]), "Contributions (12 mo)", p["text"]),
+        ("%d days" % data["longest_streak"], "Longest daily streak", p["accent"]),
+        (str(data["external_merged"]), "Merged external PRs", p["accent_ai"]),
+        (str(data["repos"]), "Owned repositories", p["text"]),
+    ]
+    col_w = (WIDTH - 64) // 4
+    for idx, (val, lbl, col) in enumerate(stats):
+        cx = 32 + idx * col_w
+        if idx > 0:
+            out += '  <rect x="%d" y="72" width="1" height="56" fill="%s"/>\n' % (cx, p["divider"])
+            tx = cx + 22
+        else:
+            tx = cx
+        out += (
+            '  <text x="%d" y="103" font-family="%s" font-size="33" font-weight="800" '
+            'letter-spacing="-0.8" fill="%s">%s</text>\n'
+            '  <text x="%d" y="124" font-family="%s" font-size="13.5" font-weight="500" fill="%s">%s</text>\n'
+            % (tx, SANS, col, esc(val), tx, SANS, p["muted"], esc(lbl))
+        )
 
-    out += ('  <text x="0" y="%d" font-family="%s" font-size="14" font-weight="700" '
-            'letter-spacing="1.4" fill="%s">LANGUAGES BY BYTES OF CODE</text>\n'
-            % (bar_y - 12, SANS, p["muted"]))
-
-    out += '  <clipPath id="bar"><rect x="0" y="%d" width="%d" height="16" rx="8"/></clipPath>\n' % (
-        bar_y, WIDTH)
-    out += '  <g clip-path="url(#bar)" class="lang-bar">\n'
-    x = 0.0
+    # Row 2: Multi-segment Language Bar + Inline Legend
+    bar_x, bar_y, bar_w, bar_h = 32, 148, WIDTH - 64, 12
+    out += '  <clipPath id="lang-clip"><rect x="%d" y="%d" width="%d" height="%d" rx="6"/></clipPath>\n' % (
+        bar_x, bar_y, bar_w, bar_h
+    )
+    out += '  <g clip-path="url(#lang-clip)">\n'
+    x = float(bar_x)
     for name, share in data["languages"]:
-        w = WIDTH * share / 100.0
-        out += '    <rect x="%.1f" y="%d" width="%.1f" height="16" fill="%s"/>\n' % (
-            x, bar_y, w + 1, LANG_COLORS.get(name, LANG_FALLBACK))
+        w = bar_w * share / 100.0
+        out += '    <rect x="%.1f" y="%d" width="%.1f" height="%d" fill="%s"/>\n' % (
+            x, bar_y, w + 1.0, bar_h, LANG_COLORS.get(name, LANG_FALLBACK)
+        )
         x += w
-    if x < WIDTH:
-        out += '    <rect x="%.1f" y="%d" width="%.1f" height="16" fill="%s"/>\n' % (
-            x, bar_y, WIDTH - x, p["border"])
+    if x < bar_x + bar_w:
+        out += '    <rect x="%.1f" y="%d" width="%.1f" height="%d" fill="%s"/>\n' % (
+            x, bar_y, (bar_x + bar_w) - x, bar_h, p["divider"]
+        )
     out += "  </g>\n"
 
-    x = 0
+    lx = 32
     for name, share in data["languages"]:
-        label = "%s %.1f%%" % (name, share)
-        w = chip_width(label) + 14
-        out += ('  <rect x="%d" y="%d" width="%d" height="%d" rx="10" fill="%s" stroke="%s"/>\n'
-                % (x, legend_y, w, CHIP_H, p["panel"], p["border"]))
-        out += '  <circle cx="%d" cy="%d" r="5" fill="%s"/>\n' % (
-            x + 18, legend_y + CHIP_H // 2, LANG_COLORS.get(name, LANG_FALLBACK))
-        out += ('  <text x="%d" y="%d" font-family="%s" font-size="%d" fill="%s">%s</text>\n'
-                % (x + 32, legend_y + 27, SANS, CHIP_FONT, p["text"], esc(label)))
-        x += w + CHIP_GAP
+        lbl = "%s %.1f%%" % (name, share)
+        out += '  <circle cx="%d" cy="182" r="4.5" fill="%s"/>\n' % (
+            lx + 5, LANG_COLORS.get(name, LANG_FALLBACK)
+        )
+        out += (
+            '  <text x="%d" y="187" font-family="%s" font-size="14" font-weight="600" fill="%s">%s</text>\n'
+            % (lx + 16, SANS, p["text"], esc(lbl))
+        )
+        lx += int(round(26 + text_width(lbl, 14, bold=True) + 22))
+
+    # Row 3: Recessed 3D Contribution Skyline Stage
+    sx, sy, sw, sh = 28, 206, WIDTH - 56, 196
+    out += '  <rect x="%d" y="%d" width="%d" height="%d" rx="14" fill="%s" stroke="%s"/>\n' % (
+        sx, sy, sw, sh, p["panel_alt"], p["divider"]
+    )
+    out += (
+        '  <text x="%d" y="%d" font-family="%s" font-size="13" font-weight="650" fill="%s">'
+        '52-week 3D contribution skyline</text>\n'
+        % (sx + 20, sy + 26, SANS, p["muted"])
+    )
+
+    shades = ISO_SHADES[theme]
+    leg_x = sx + sw - 188
+    out += '  <text x="%d" y="%d" font-family="%s" font-size="12.5" fill="%s">Less</text>\n' % (
+        leg_x, sy + 26, SANS, p["subtle"]
+    )
+    for lvl in range(5):
+        out += '  <rect x="%d" y="%d" width="13" height="13" rx="3" fill="%s"/>\n' % (
+            leg_x + 34 + lvl * 17, sy + 15, shades[lvl][0]
+        )
+    out += '  <text x="%d" y="%d" font-family="%s" font-size="12.5" fill="%s">More</text>\n' % (
+        leg_x + 34 + 5 * 17 + 4, sy + 26, SANS, p["subtle"]
+    )
+
+    weeks = data.get("weeks") or []
+    grid = []
+    for week in weeks[-52:]:
+        col = [day["contributionCount"] for day in week["contributionDays"]]
+        while len(col) < 7:
+            col.append(0)
+        grid.append(col[:7])
+    if not grid:
+        grid = [[0] * 7]
+    max_c = max(c for col in grid for c in col) or 1
+    dx, dy = 19.0, 14.2
+    ox, oy = 106, sy + 44
+    max_h = 30
+    cols = len(grid)
+    for d in (1, 3, 5):
+        out += (
+            '  <text x="%d" y="%d" font-family="%s" font-size="11.5" font-weight="600" fill="%s">%s</text>\n'
+            % (sx + 20, int(oy + max_h + d * dy + 7), SANS, p["subtle"], WEEKDAYS[d])
+        )
+    for w in range(cols - 1, -1, -1):
+        for d in range(6, -1, -1):
+            level = contrib_level(grid[w][d], max_c)
+            h = 2.5 + level * 6.2
+            cx_iso = ox + w * dx + d * (dx * 0.42)
+            cy_iso = oy + max_h + d * dy
+            top, left, right = shades[level]
+            out += iso_cube(cx_iso, cy_iso, dx, dy, h, top, left, right)
 
     out += "</svg>\n"
     return out
 
 
-def bento_card(data, p):
+def bento_card(data, p, theme="dark"):
     height = 398
     card_w = 588
     right_x = 612
+    is_dark = theme == "dark"
     summary = (
         "AI and Backend Systems alongside %d merged open-source PRs across %d external repositories."
         % (data["external_merged"], len(data["external"]))
     )
-    out = svg_open(height, summary)
-    out += (
-        "  <style>\n"
-        "    @keyframes bentoPulse { 0%, 100% { transform: scale(1); opacity: 0.75; } 50% { transform: scale(1.85); opacity: 0; } }\n"
-        "    @keyframes barBreath { 0%, 100% { opacity: 0.88; } 50% { opacity: 1; } }\n"
-        "    .bento-ring { transform-box: fill-box; transform-origin: center; animation: bentoPulse 2.6s ease-out infinite; }\n"
-        "    .oss-fill { animation: barBreath 3.2s ease-in-out infinite; }\n"
-        "  </style>\n"
-    )
+    out = svg_open(height, summary, title="AI Systems and Open Source Contributions")
 
     # Left Card: AI & Backend Systems
-    out += '  <rect x="0.5" y="0.5" width="%d" height="%d" rx="16" fill="%s" stroke="%s"/>\n' % (
-        card_w - 1, height - 1, p["panel"], p["border"]
-    )
-    out += '  <rect x="24" y="1" width="%d" height="3" rx="1.5" fill="%s"/>\n' % (card_w - 48, p["accent_ai"])
-    out += '  <circle class="bento-ring" cx="34" cy="34" r="5" fill="%s"/>\n' % p["live"]
-    out += '  <circle cx="34" cy="34" r="4.5" fill="%s"/>\n' % p["live"]
     out += (
-        '  <text x="50" y="39" font-family="%s" font-size="14.5" font-weight="700" '
-        'letter-spacing="1.3" fill="%s">AI &amp; BACKEND SYSTEMS</text>\n' % (SANS, p["muted"])
+        '  <rect x="0.75" y="0.75" width="%.1f" height="%.1f" rx="20" '
+        'fill="%s" stroke="%s" stroke-width="1.5"/>\n'
+        % (card_w - 1.5, height - 1.5, p["panel"], p["border"])
     )
+    out += (
+        '  <text x="28" y="39" font-family="%s" font-size="20" font-weight="750" '
+        'letter-spacing="-0.3" fill="%s">AI &amp; Backend Systems</text>\n'
+        % (SANS, p["text"])
+    )
+    ai_pill_bg = "rgba(45,212,191,0.14)" if is_dark else "rgba(13,148,136,0.10)"
+    out += '  <rect x="%d" y="20" width="114" height="25" rx="12.5" fill="%s"/>\n' % (
+        card_w - 142, ai_pill_bg
+    )
+    out += (
+        '  <text x="%d" y="37" text-anchor="middle" font-family="%s" font-size="12" '
+        'font-weight="650" fill="%s">Prod &amp; Open</text>\n'
+        % (card_w - 85, SANS, p["accent_ai"])
+    )
+    out += '  <rect x="28" y="54" width="%d" height="1" fill="%s"/>\n' % (card_w - 56, p["divider"])
 
-    iy = 60
+    iy = 70
     for item in AI_SYSTEMS:
-        tag_fill = p["accent_ai"] if item.get("accent_tag") else p["border"]
-        tag_col = p["bg"] if item.get("accent_tag") else p["text"]
-        out += '  <rect x="22" y="%d" width="544" height="98" rx="12" fill="%s" stroke="%s"/>\n' % (
-            iy, p["panel_alt"], p["border"]
+        is_prod = bool(item.get("accent_tag"))
+        tag_fill = p["accent_ai"] if is_prod else p["divider"]
+        tag_col = "#0A0F1A" if (is_prod and is_dark) else ("#FFFFFF" if is_prod else p["muted"])
+        tag_w = 84 if is_prod else 92
+        out += '  <rect x="24" y="%d" width="540" height="96" rx="13" fill="%s" stroke="%s"/>\n' % (
+            iy, p["panel_alt"], p["divider"]
         )
-        out += '  <rect x="36" y="%d" width="4" height="62" rx="2" fill="%s"/>\n' % (
-            iy + 18, p["accent_ai"] if item.get("accent_tag") else p["muted"]
+        out += '  <rect x="38" y="%d" width="3.5" height="60" rx="1.75" fill="%s"/>\n' % (
+            iy + 18, p["accent_ai"] if is_prod else p["subtle"]
         )
-        out += '  <text x="52" y="%d" font-family="%s" font-size="19" font-weight="700" fill="%s">%s</text>\n' % (
-            iy + 31, SANS, p["text"], esc(item["name"])
+        out += '  <text x="53" y="%d" font-family="%s" font-size="17.5" font-weight="700" fill="%s">%s</text>\n' % (
+            iy + 30, SANS, p["text"], esc(item["name"])
         )
-        out += '  <rect x="494" y="%d" width="56" height="24" rx="7" fill="%s"/>\n' % (iy + 14, tag_fill)
-        out += '  <text x="522" y="%d" text-anchor="middle" font-family="%s" font-size="12.5" font-weight="700" fill="%s">%s</text>\n' % (
-            iy + 30, SANS, tag_col, esc(item["tag"])
+        out += '  <rect x="%d" y="%d" width="%d" height="22" rx="11" fill="%s"/>\n' % (
+            548 - tag_w, iy + 14, tag_w, tag_fill
         )
-        out += '  <text x="52" y="%d" font-family="%s" font-size="15.5" fill="%s">%s</text>\n' % (
-            iy + 57, SANS, p["text"], esc(item["blurb"])
+        out += (
+            '  <text x="%d" y="%d" text-anchor="middle" font-family="%s" font-size="11.5" '
+            'font-weight="700" fill="%s">%s</text>\n'
+            % (548 - tag_w // 2, iy + 29, SANS, tag_col, esc(item["tag"]))
         )
-        out += '  <text x="52" y="%d" font-family="%s" font-size="13.5" fill="%s">%s</text>\n' % (
-            iy + 80, MONO, p["muted"], esc(item["chips"])
+        out += '  <text x="53" y="%d" font-family="%s" font-size="14.5" fill="%s">%s</text>\n' % (
+            iy + 55, SANS, p["muted"], esc(item["blurb"])
         )
-        iy += 108
+        out += '  <text x="53" y="%d" font-family="%s" font-size="12.5" fill="%s">%s</text>\n' % (
+            iy + 78, MONO, p["subtle"], esc(item["chips"])
+        )
+        iy += 105
 
-    # Right Card: Open Source Impact
-    out += '  <rect x="%d.5" y="0.5" width="%d" height="%d" rx="16" fill="%s" stroke="%s"/>\n' % (
-        right_x, card_w - 1, height - 1, p["panel"], p["border"]
-    )
-    out += '  <rect x="%d" y="1" width="%d" height="3" rx="1.5" fill="%s"/>\n' % (
-        right_x + 24, card_w - 48, p["accent"]
+    # Right Card: Open Source Contributions
+    out += (
+        '  <rect x="%.2f" y="0.75" width="%.1f" height="%.1f" rx="20" '
+        'fill="%s" stroke="%s" stroke-width="1.5"/>\n'
+        % (right_x + 0.75, card_w - 1.5, height - 1.5, p["panel"], p["border"])
     )
     out += (
-        '  <text x="%d" y="39" font-family="%s" font-size="14.5" font-weight="700" '
-        'letter-spacing="1.3" fill="%s">OPEN SOURCE IMPACT</text>\n' % (right_x + 24, SANS, p["muted"])
+        '  <text x="%d" y="39" font-family="%s" font-size="20" font-weight="750" '
+        'letter-spacing="-0.3" fill="%s">Open Source Contributions</text>\n'
+        % (right_x + 28, SANS, p["text"])
     )
-    out += '  <rect x="%d" y="21" width="84" height="24" rx="7" fill="%s" stroke="%s"/>\n' % (
-        right_x + card_w - 108, p["panel_alt"], p["border"]
+    oss_pill_bg = "rgba(240,81,56,0.14)" if is_dark else "rgba(224,62,36,0.09)"
+    out += '  <rect x="%d" y="20" width="92" height="25" rx="12.5" fill="%s"/>\n' % (
+        right_x + card_w - 120, oss_pill_bg
     )
-    out += '  <text x="%d" y="37" text-anchor="middle" font-family="%s" font-size="12" font-weight="700" fill="%s">LIVE API</text>\n' % (
-        right_x + card_w - 66, MONO, p["accent"]
+    out += (
+        '  <text x="%d" y="37" text-anchor="middle" font-family="%s" font-size="12" '
+        'font-weight="650" fill="%s">Live API</text>\n'
+        % (right_x + card_w - 74, SANS, p["accent"])
+    )
+    out += '  <rect x="%d" y="54" width="%d" height="1" fill="%s"/>\n' % (
+        right_x + 28, card_w - 56, p["divider"]
     )
 
     # Big stat row
-    out += '  <text x="%d" y="96" font-family="%s" font-size="44" font-weight="700" fill="%s">%d</text>\n' % (
-        right_x + 24, SANS, p["accent"], data["external_merged"]
+    out += (
+        '  <text x="%d" y="103" font-family="%s" font-size="42" font-weight="800" '
+        'letter-spacing="-1" fill="%s">%d</text>\n'
+        % (right_x + 28, SANS, p["accent"], data["external_merged"])
     )
-    stat_x = right_x + 24 + len(str(data["external_merged"])) * 27 + 12
-    out += '  <text x="%d" y="81" font-family="%s" font-size="18" font-weight="600" fill="%s">merged PRs</text>\n' % (
+    stat_x = right_x + 28 + int(round(text_width(str(data["external_merged"]), 42, bold=True))) + 18
+    out += '  <text x="%d" y="87" font-family="%s" font-size="16.5" font-weight="700" fill="%s">merged pull requests</text>\n' % (
         stat_x, SANS, p["text"]
     )
-    out += '  <text x="%d" y="102" font-family="%s" font-size="15.5" fill="%s">across %d external repositories</text>\n' % (
+    out += '  <text x="%d" y="107" font-family="%s" font-size="14" fill="%s">across %d external repositories</text>\n' % (
         stat_x, SANS, p["muted"], len(data["external"])
     )
-    out += '  <rect x="%d" y="118" width="%d" height="1" fill="%s"/>\n' % (
-        right_x + 24, card_w - 48, p["border"]
+    out += '  <rect x="%d" y="122" width="%d" height="1" fill="%s"/>\n' % (
+        right_x + 28, card_w - 56, p["divider"]
     )
 
     # Top 5 horizontal bar chart
     top_rows = data["external"][:5]
     max_merged = max((stat["merged"] for _, stat in top_rows), default=1) or 1
-    ry = 136
+    ry = 140
     bar_x = right_x + 286
     bar_max_w = 196
+    track_bg = p["panel_alt"] if is_dark else "#E2E8F0"
     for idx, (repo, stat) in enumerate(top_rows):
         short_repo = truncate(repo, 27)
         fill_w = max(14, int(round(bar_max_w * stat["merged"] / max_merged)))
-        out += '  <text x="%d" y="%d" font-family="%s" font-size="16" font-weight="600" fill="%s">%s</text>\n' % (
-            right_x + 24, ry + 18, SANS, p["text"], esc(short_repo)
+        out += '  <text x="%d" y="%d" font-family="%s" font-size="15.5" font-weight="600" fill="%s">%s</text>\n' % (
+            right_x + 28, ry + 18, SANS, p["text"], esc(short_repo)
         )
-        out += '  <rect x="%d" y="%d" width="%d" height="12" rx="6" fill="%s"/>\n' % (
-            bar_x, ry + 6, bar_max_w, p["panel_alt"]
+        out += '  <rect x="%d" y="%d" width="%d" height="10" rx="5" fill="%s"/>\n' % (
+            bar_x, ry + 8, bar_max_w, track_bg
         )
-        out += '  <rect class="oss-fill" style="animation-delay:-%.1fs" x="%d" y="%d" width="%d" height="12" rx="6" fill="%s"/>\n' % (
-            idx * 0.4, bar_x, ry + 6, fill_w, p["accent"] if idx < 2 else p["accent_ai"]
+        out += '  <rect x="%d" y="%d" width="%d" height="10" rx="5" fill="%s"/>\n' % (
+            bar_x, ry + 8, fill_w, p["accent"] if idx < 2 else p["accent_ai"]
         )
-        out += '  <text x="%d" y="%d" text-anchor="end" font-family="%s" font-size="16" font-weight="700" fill="%s">%d</text>\n' % (
-            right_x + card_w - 24, ry + 18, MONO, p["text"], stat["merged"]
+        out += '  <text x="%d" y="%d" text-anchor="end" font-family="%s" font-size="15.5" font-weight="700" fill="%s">%d</text>\n' % (
+            right_x + card_w - 28, ry + 18, MONO, p["text"], stat["merged"]
         )
         ry += 40
 
     # Latest merge footer
-    out += '  <rect x="%d" y="340" width="%d" height="1" fill="%s"/>\n' % (
-        right_x + 24, card_w - 48, p["border"]
+    out += '  <rect x="%d" y="346" width="%d" height="1" fill="%s"/>\n' % (
+        right_x + 28, card_w - 56, p["divider"]
     )
     merges = data.get("latest_merges") or []
     if merges:
         m = merges[0]
-        m_txt = truncate("%s#%s \u00b7 %s" % (m["repo"], m["number"], m["title"]), 54)
+        m_txt = truncate("%s#%s \u00b7 %s" % (m["repo"], m["number"], m["title"]), 53)
     else:
         m_txt = "Synced daily from GitHub GraphQL & Search API"
-    out += '  <text x="%d" y="370" font-family="%s" font-size="14" fill="%s"><tspan fill="%s" font-weight="600">Latest:</tspan> %s</text>\n' % (
-        right_x + 24, SANS, p["muted"], p["accent_ai"], esc(m_txt)
+    out += (
+        '  <text x="%d" y="374" font-family="%s" font-size="13.5" fill="%s">'
+        '<tspan fill="%s" font-weight="700">Latest:</tspan> %s</text>\n'
+        % (right_x + 28, SANS, p["muted"], p["accent_ai"], esc(m_txt))
     )
 
     out += "</svg>\n"
@@ -698,7 +772,9 @@ def patch_readme_activity_bust(token):
         os.path.dirname(os.path.abspath(__file__)), os.pardir, "README.md")
     text = open(readme, encoding="utf-8").read()
     updated = bust_activity_urls(text, token)
-    if updated == text and "activity-dark.svg?v=" not in text:
+    if updated == text:
+        if "./assets/activity-dark.svg" in text or "activity-dark.svg?v=" in text:
+            return
         sys.exit("could not find activity card URLs in README.md")
     open(readme, "w", encoding="utf-8").write(updated)
     print("wrote README.md activity cache-bust v=%s" % token)
@@ -725,18 +801,18 @@ def patch_readme_section(start, end, block):
 
 ISO_SHADES = {
     "dark": {
-        0: ("#242B3D", "#1A2030", "#141824"),
-        1: ("#6A322C", "#522521", "#3D1B18"),
-        2: ("#9E3C30", "#7D2E25", "#5E221B"),
-        3: ("#D94B36", "#B33928", "#882B1D"),
-        4: ("#FF6B4F", "#F05138", "#C43B25"),
+        0: ("#1F293D", "#182132", "#121928"),
+        1: ("#6E322B", "#552621", "#401C18"),
+        2: ("#A83E30", "#852F24", "#63231A"),
+        3: ("#E04C35", "#BA3B27", "#8E2C1D"),
+        4: ("#FF6D52", "#F05138", "#C43B25"),
     },
     "light": {
-        0: ("#E1E6EC", "#D0D7DE", "#BCC5CF"),
-        1: ("#FACBC3", "#EDA99E", "#D98E82"),
-        2: ("#F59989", "#E67867", "#CC5E4D"),
-        3: ("#F26B55", "#DB4F39", "#BA3C28"),
-        4: ("#FF5638", "#D94128", "#AE2E18"),
+        0: ("#E2E8F0", "#CBD5E1", "#B6C2D1"),
+        1: ("#FED7AA", "#FDBA74", "#FB923C"),
+        2: ("#FDBA8C", "#FB8A5E", "#EA580C"),
+        3: ("#F96B4B", "#E0482D", "#B9321B"),
+        4: ("#F04426", "#D63218", "#A82410"),
     },
 }
 
@@ -979,9 +1055,8 @@ def render(data):
     assets = os.path.join(
         os.path.dirname(os.path.abspath(__file__)), os.pardir, "assets")
     for theme, p in PALETTES.items():
-        write(os.path.join(assets, "activity-%s.svg" % theme), activity_card(data, p))
-        write(os.path.join(assets, "bento-%s.svg" % theme), bento_card(data, p))
-    write_viz(data, assets)
+        write(os.path.join(assets, "activity-%s.svg" % theme), activity_card(data, p, theme))
+        write(os.path.join(assets, "bento-%s.svg" % theme), bento_card(data, p, theme))
     patch_readme_activity_bust(
         datetime.now(timezone.utc).strftime("%Y%m%d%H%M"))
 

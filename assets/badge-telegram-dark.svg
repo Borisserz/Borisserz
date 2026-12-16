@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 44" width="126" height="44" role="img" aria-label="Telegram">
-  <rect x="0.5" y="0.5" width="125" height="43" rx="11" fill="#131722" stroke="#242B3D"/>
-  <circle cx="19" cy="22" r="4.5" fill="#2DD4BF"/>
-  <text x="33" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#F0F4F8">Telegram</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 194 36" width="194" height="36" role="img" aria-label="Telegram (@borisserz)">
+  <title>Telegram (@borisserz)</title>
+  <rect x="0.75" y="0.75" width="192.5" height="34.5" rx="18" fill="#101521" stroke="#242E42" stroke-width="1.25"/>
+  <circle cx="16" cy="18" r="3.5" fill="#2DD4BF"/>
+  <text x="28" y="22.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="650" fill="#F8FAFC">Telegram</text>
+  <text x="94" y="22.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#64748B">·</text>
+  <text x="103" y="22.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#94A3B8">@borisserz ↗</text>
 </svg>
