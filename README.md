@@ -32,9 +32,9 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/bento-dark.svg?v=202612161501">
-  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/bento-light.svg?v=202612161501">
-  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/bento-dark.svg?v=202612161501" width="100%" alt="AI and Backend Systems alongside 184+ merged open-source PRs.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/bento-dark.svg?v=202612161503">
+  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/bento-light.svg?v=202612161503">
+  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/bento-dark.svg?v=202612161503" width="100%" alt="AI and Backend Systems alongside 184+ merged open-source PRs.">
 </picture>
 
 <p align="center">
@@ -58,15 +58,15 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/activity-dark.svg?v=202612161501">
-  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/activity-light.svg?v=202612161501">
-  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/activity-dark.svg?v=202612161501" width="100%" alt="Contribution counters, streaks and a breakdown of languages by bytes of code.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/activity-dark.svg?v=202612161503">
+  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/activity-light.svg?v=202612161503">
+  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/activity-dark.svg?v=202612161503" width="100%" alt="Contribution counters, streaks and a breakdown of languages by bytes of code.">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/iso-dark.svg?v=202612161501">
-  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/iso-light.svg?v=202612161501">
-  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/iso-dark.svg?v=202612161501" width="100%" alt="3D isometric contribution landscape for the last 52 weeks.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/iso-dark.svg?v=202612161503">
+  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/iso-light.svg?v=202612161503">
+  <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/iso-dark.svg?v=202612161503" width="100%" alt="3D isometric contribution landscape for the last 52 weeks.">
 </picture>
 
 <picture>

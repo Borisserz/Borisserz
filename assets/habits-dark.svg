@@ -6,7 +6,7 @@
   <text x="250" y="150" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#8B95A8">Mon</text>
   <rect x="348" y="48" width="153" height="74" rx="10" fill="#131722" stroke="#242B3D"/>
   <text x="424" y="150" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#8B95A8">Tue</text>
-  <rect x="522" y="55" width="153" height="67" rx="10" fill="#131722" stroke="#242B3D"/>
+  <rect x="522" y="54" width="153" height="68" rx="10" fill="#131722" stroke="#242B3D"/>
   <text x="598" y="150" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#8B95A8">Wed</text>
   <rect x="696" y="62" width="153" height="60" rx="10" fill="#131722" stroke="#242B3D"/>
   <text x="772" y="150" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#8B95A8">Thu</text>

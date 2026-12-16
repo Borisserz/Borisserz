@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 226" width="1200" height="226" role="img" aria-label="3,221 contributions in the last year, 51 day longest streak, 184 merged OSS PRs, top language Swift.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 226" width="1200" height="226" role="img" aria-label="3,223 contributions in the last year, 51 day longest streak, 184 merged OSS PRs, top language Swift.">
   <style>
     @keyframes barSweep { 0%, 100% { opacity: 0.92; } 50% { opacity: 1; } }
     .lang-bar { animation: barSweep 3.4s ease-in-out infinite; }
   </style>
   <rect x="0" y="0" width="286" height="104" rx="14" fill="#F6F8FA" stroke="#D8DEE4"/>
   <text x="22" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#4B5563">Contributions (12 mo)</text>
-  <text x="22" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="38" font-weight="700" fill="#111827">3,221</text>
+  <text x="22" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="38" font-weight="700" fill="#111827">3,223</text>
   <rect x="304" y="0" width="286" height="104" rx="14" fill="#F6F8FA" stroke="#D8DEE4"/>
   <rect x="322" y="1" width="250" height="3" rx="1.5" fill="#D94128"/>
   <text x="326" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#4B5563">Longest streak</text>
