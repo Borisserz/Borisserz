@@ -1,70 +1,105 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Boris Serzhanovich, AI Engineer and Native iOS Developer. Xcode editor declaring an Engineer profile next to a preview of WorkoutTracker, FoodTracker, FitRPG, Yoga Coach and AI systems.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="Boris Serzhanovich, AI Engineer and Native iOS Developer. 4 live App Store apps, 184+ merged OSS PRs, 257+ AI tests, 31 ADRs.">
   <title>Boris Serzhanovich — AI Engineer &amp; Native iOS Developer</title>
+  <style>
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); opacity: 0.75; }
+      50% { transform: scale(1.85); opacity: 0; }
+    }
+    @keyframes flowDash {
+      from { stroke-dashoffset: 100; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes nodeBreath {
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 1; }
+    }
+    .live-ring { transform-box: fill-box; transform-origin: center; animation: pulseRing 2.6s ease-out infinite; }
+    .flow-teal { stroke: #2DD4BF; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 18 82; fill: none; animation: flowDash 2.8s linear infinite; }
+    .flow-coral { stroke: #F05138; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 18 82; fill: none; animation: flowDash 3.1s linear infinite; }
+    .engine-node { animation: nodeBreath 3.6s ease-in-out infinite; }
+  </style>
   <defs>
-    <clipPath id="window">
-      <rect x="1" y="1" width="1198" height="418" rx="16"/>
-    </clipPath>
+    <clipPath id="hero-clip"><rect x="1" y="1" width="1198" height="378" rx="18"/></clipPath>
+    <radialGradient id="glow-ai" cx="76%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-coral" cx="92%" cy="85%" r="45%">
+      <stop offset="0%" stop-color="#F05138" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#F05138" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#242B3D" fill-opacity="0.35"/>
+    </pattern>
   </defs>
-  <g clip-path="url(#window)">
-    <rect x="0" y="0" width="1200" height="420" fill="#1F1F24"/>
-    <rect x="712" y="48" width="488" height="372" fill="#1B1B1F"/>
-    <rect x="712" y="48" width="1" height="372" fill="#3B3B41"/>
-    <rect x="0" y="0" width="1200" height="48" fill="#292A30"/>
-    <rect x="0" y="47" width="1200" height="1" fill="#3B3B41"/>
-    <circle cx="28" cy="24" r="7" fill="#FF5F57"/>
-    <circle cx="52" cy="24" r="7" fill="#FEBC2E"/>
-    <circle cx="76" cy="24" r="7" fill="#28C840"/>
-    <rect x="100" y="13" width="22" height="22" rx="6" fill="#F05138"/>
-    <path d="M107 18.5 L113 24 L107 29.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="134" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#DFDFE0">Boris.swift</text>
-    <text x="1176" y="31" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#8E8E93">AI Engineering · Native iOS · Swift 6 · Python</text>
-    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" fill="#4C4C52" text-anchor="end">
-      <text x="48" y="104">1</text>
-      <text x="48" y="135">2</text>
-      <text x="48" y="166">3</text>
-      <text x="48" y="197">4</text>
-      <text x="48" y="228">5</text>
-      <text x="48" y="259">6</text>
-      <text x="48" y="290">7</text>
-      <text x="48" y="321">8</text>
-      <text x="48" y="352">9</text>
-      <text x="48" y="383">10</text>
+  <g clip-path="url(#hero-clip)">
+    <rect x="0" y="0" width="1200" height="380" fill="#131722"/>
+    <rect x="600" y="0" width="600" height="380" fill="url(#dots)"/>
+    <rect x="0" y="0" width="1200" height="380" fill="url(#glow-ai)"/>
+    <rect x="0" y="0" width="1200" height="380" fill="url(#glow-coral)"/>
+    <rect x="600" y="28" width="1" height="324" fill="#242B3D"/>
+    <rect x="44" y="34" width="356" height="32" rx="16" fill="#1A2030" stroke="#242B3D"/>
+    <circle class="live-ring" cx="64" cy="50" r="5" fill="#34D399"/>
+    <circle cx="64" cy="50" r="4.5" fill="#34D399"/>
+    <text x="80" y="55" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" letter-spacing="1.2" fill="#8B95A8">MINSK, BY · AI ENGINEER · BSUIR '27</text>
+    <text x="44" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="700" letter-spacing="-1.0" fill="#F0F4F8">Boris Serzhanovich</text>
+    <text x="44" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="600"><tspan fill="#2DD4BF">AI Engineer</tspan><tspan fill="#5C667A">  ·  </tspan><tspan fill="#F05138">Native iOS Developer</tspan></text>
+    <text x="44" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18.5" fill="#8B95A8">Production grounded LLM, RAG &amp; MCP systems at work.</text>
+    <text x="44" y="230" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18.5" fill="#8B95A8">4 live App Store apps &amp; 184+ merged OSS PRs after hours.</text>
+    <rect x="44" y="268" width="122" height="74" rx="12" fill="#1A2030" stroke="#242B3D"/>
+    <text x="60" y="305" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#F05138">4</text>
+    <text x="60" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#8B95A8">App Store</text>
+    <rect x="178" y="268" width="122" height="74" rx="12" fill="#1A2030" stroke="#242B3D"/>
+    <text x="194" y="305" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#2DD4BF">184+</text>
+    <text x="194" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#8B95A8">OSS PRs</text>
+    <rect x="312" y="268" width="122" height="74" rx="12" fill="#1A2030" stroke="#242B3D"/>
+    <text x="328" y="305" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#F0F4F8">257+</text>
+    <text x="328" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#8B95A8">AI Tests</text>
+    <rect x="446" y="268" width="122" height="74" rx="12" fill="#1A2030" stroke="#242B3D"/>
+    <text x="462" y="305" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#F0F4F8">31</text>
+    <text x="462" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#8B95A8">ADRs</text>
+    <text x="626" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" letter-spacing="1.4" fill="#5C667A">SYSTEM ARCHITECTURE · LIVE FLOW</text>
+    <path d="M 762 106 C 789 106, 789 124, 816 124" fill="none" stroke="#242B3D" stroke-width="2" stroke-opacity="0.7"/>
+    <path d="M 762 190 C 789 190, 789 152, 816 152" fill="none" stroke="#242B3D" stroke-width="2" stroke-opacity="0.7"/>
+    <path d="M 762 264 C 792 242, 788 168, 816 168" fill="none" stroke="#242B3D" stroke-width="2" stroke-opacity="0.7"/>
+    <path d="M 762 278 C 789 278, 789 258, 816 258" fill="none" stroke="#242B3D" stroke-width="2" stroke-opacity="0.7"/>
+    <path d="M 972 136 L 1024 136" fill="none" stroke="#242B3D" stroke-width="2" stroke-opacity="0.7"/>
+    <path d="M 972 154 C 998 154, 998 242, 1024 242" fill="none" stroke="#242B3D" stroke-width="2" stroke-opacity="0.7"/>
+    <path d="M 972 258 L 1024 258" fill="none" stroke="#242B3D" stroke-width="2" stroke-opacity="0.7"/>
+    <path d="M 762 106 C 789 106, 789 124, 816 124" pathLength="100" class="flow-teal" style="animation-delay:0s"/>
+    <path d="M 762 190 C 789 190, 789 152, 816 152" pathLength="100" class="flow-teal" style="animation-delay:-1.1s"/>
+    <path d="M 762 264 C 792 242, 788 168, 816 168" pathLength="100" class="flow-teal" style="animation-delay:-2.0s"/>
+    <path d="M 762 278 C 789 278, 789 258, 816 258" pathLength="100" class="flow-coral" style="animation-delay:-0.6s"/>
+    <path d="M 972 136 L 1024 136" pathLength="100" class="flow-teal" style="animation-delay:-0.4s"/>
+    <path d="M 972 154 C 998 154, 998 242, 1024 242" pathLength="100" class="flow-coral" style="animation-delay:-1.6s"/>
+    <path d="M 972 258 L 1024 258" pathLength="100" class="flow-coral" style="animation-delay:-0.9s"/>
+    <rect x="626" y="82" width="136" height="48" rx="11" fill="#1A2030" stroke="#242B3D"/>
+    <circle cx="642" cy="106" r="4" fill="#2DD4BF"/>
+    <text x="654" y="111" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="600" fill="#F0F4F8">Docs &amp; BI</text>
+    <rect x="626" y="166" width="136" height="48" rx="11" fill="#1A2030" stroke="#242B3D"/>
+    <circle cx="642" cy="190" r="4" fill="#2DD4BF"/>
+    <text x="654" y="195" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="600" fill="#F0F4F8">PostgreSQL</text>
+    <rect x="626" y="250" width="136" height="48" rx="11" fill="#1A2030" stroke="#242B3D"/>
+    <circle cx="642" cy="274" r="4" fill="#F05138"/>
+    <text x="654" y="279" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="600" fill="#F0F4F8">iPhone Vision</text>
+    <g class="engine-node">
+      <rect x="816" y="98" width="156" height="82" rx="14" fill="#1A2030" stroke="#2DD4BF" stroke-width="1.5"/>
+      <text x="894" y="134" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#F0F4F8">AI Engine</text>
+      <text x="894" y="159" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" fill="#2DD4BF">RAG · VLM · MCP</text>
     </g>
-    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#DFDFE0">
-      <text x="72" y="104"><tspan fill="#FF7AB2">struct</tspan> <tspan fill="#6BDFFF">Boris</tspan>: <tspan fill="#6BDFFF">Engineer</tspan> {</text>
-      <text x="114" y="135"><tspan fill="#FF7AB2">let</tspan> role  = [<tspan fill="#FF8170">"AI Engineer"</tspan>, <tspan fill="#FF8170">"Native iOS"</tspan>]</text>
-      <text x="114" y="166"><tspan fill="#FF7AB2">let</tspan> base  = <tspan fill="#FF8170">"Minsk · BSUIR '27"</tspan></text>
-      <text x="114" y="197"><tspan fill="#FF7AB2">let</tspan> ai    = [.llmAgents, .ragIdp, .mcp]</text>
-      <text x="114" y="228"><tspan fill="#FF7AB2">let</tspan> apple = [.swiftUI, .vision, .watchOS]</text>
-      <text x="114" y="290"><tspan fill="#FF7AB2">var</tspan> body: <tspan fill="#FF7AB2">some</tspan> <tspan fill="#6BDFFF">Portfolio</tspan> {</text>
-      <text x="156" y="321"><tspan fill="#6BDFFF">Shipped</tspan>(apps: 4, ossPRs: 184)</text>
-      <text x="114" y="352">}</text>
-      <text x="72" y="383">}</text>
+    <g class="engine-node" style="animation-delay:-1.8s">
+      <rect x="816" y="216" width="156" height="82" rx="14" fill="#1A2030" stroke="#F05138" stroke-width="1.5"/>
+      <text x="894" y="252" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#F0F4F8">Apple Engine</text>
+      <text x="894" y="277" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" fill="#F05138">Swift 6 · CoreML</text>
     </g>
-    <text x="736" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" letter-spacing="1.6" fill="#8E8E93">PREVIEW</text>
-    <rect x="800" y="88" width="312" height="312" rx="34" fill="#1F1F24" stroke="#48484E"/>
-    <rect x="912" y="102" width="88" height="12" rx="6" fill="#000000"/>
-    <circle cx="956" cy="148" r="26" fill="#F05138"/>
-    <text x="956" y="158" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#FFFFFF">B</text>
-    <text x="956" y="198" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#DFDFE0">Boris Serzhanovich</text>
-    <text x="956" y="222" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#8E8E93">AI Engineer · Native iOS</text>
-    <rect x="820" y="238" width="272" height="1" fill="#3B3B41"/>
-    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#DFDFE0">
-      <rect x="820" y="254" width="130" height="38" rx="9" fill="#2C2C31"/>
-      <circle cx="833" cy="273" r="3.5" fill="#F05138"/>
-      <text x="844" y="278">WorkoutTracker</text>
-      <rect x="962" y="254" width="130" height="38" rx="9" fill="#2C2C31"/>
-      <circle cx="975" cy="273" r="3.5" fill="#F05138"/>
-      <text x="986" y="278">FoodTracker</text>
-      <rect x="820" y="302" width="130" height="38" rx="9" fill="#2C2C31"/>
-      <circle cx="833" cy="321" r="3.5" fill="#F05138"/>
-      <text x="844" y="326">FitRPG</text>
-      <rect x="962" y="302" width="130" height="38" rx="9" fill="#2C2C31"/>
-      <circle cx="975" cy="321" r="3.5" fill="#F05138"/>
-      <text x="986" y="326">Yoga Coach</text>
-      <rect x="820" y="350" width="272" height="36" rx="9" fill="#2C2C31" stroke="#F05138"/>
-      <text x="956" y="373" text-anchor="middle" font-size="15" font-weight="600" fill="#DFDFE0">AI Systems · 184+ OSS PRs</text>
-    </g>
+    <rect x="1024" y="106" width="142" height="66" rx="12" fill="#1A2030" stroke="#242B3D"/>
+    <rect x="1024" y="106" width="5" height="66" rx="2.5" fill="#2DD4BF"/>
+    <text x="1042" y="135" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#F0F4F8">Enterprise AI</text>
+    <text x="1042" y="157" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#8B95A8">Analytics &amp; IDP</text>
+    <rect x="1024" y="224" width="142" height="66" rx="12" fill="#1A2030" stroke="#242B3D"/>
+    <rect x="1024" y="224" width="5" height="66" rx="2.5" fill="#F05138"/>
+    <text x="1042" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#F0F4F8">App Store</text>
+    <text x="1042" y="275" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#8B95A8">4 Live Apps</text>
   </g>
-  <rect x="1" y="1" width="1198" height="418" rx="16" fill="none" stroke="#3B3B41"/>
+  <rect x="1" y="1" width="1198" height="378" rx="18" fill="none" stroke="#242B3D"/>
 </svg>

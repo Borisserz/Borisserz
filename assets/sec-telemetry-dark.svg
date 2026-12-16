@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 54" width="1200" height="54" role="img" aria-label="Activity &amp; 3D Landscape">
+  <defs>
+    <linearGradient id="hg-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F05138" stop-opacity="0.7"/>
+      <stop offset="35%" stop-color="#242B3D" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#242B3D" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M4 15 L15 26 L4 37" fill="none" stroke="#F05138" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="28" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="-0.3" fill="#F0F4F8">Activity &amp; 3D Landscape</text>
+  <rect x="0" y="49" width="1200" height="1.5" fill="url(#hg-dark)"/>
+</svg>

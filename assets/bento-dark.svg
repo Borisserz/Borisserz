@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 398" width="1200" height="398" role="img" aria-label="AI and Backend Systems alongside 184 merged open-source PRs across 21 external repositories.">
+  <style>
+    @keyframes bentoPulse { 0%, 100% { transform: scale(1); opacity: 0.75; } 50% { transform: scale(1.85); opacity: 0; } }
+    @keyframes barBreath { 0%, 100% { opacity: 0.88; } 50% { opacity: 1; } }
+    .bento-ring { transform-box: fill-box; transform-origin: center; animation: bentoPulse 2.6s ease-out infinite; }
+    .oss-fill { animation: barBreath 3.2s ease-in-out infinite; }
+  </style>
+  <rect x="0.5" y="0.5" width="587" height="397" rx="16" fill="#131722" stroke="#242B3D"/>
+  <rect x="24" y="1" width="540" height="3" rx="1.5" fill="#2DD4BF"/>
+  <circle class="bento-ring" cx="34" cy="34" r="5" fill="#34D399"/>
+  <circle cx="34" cy="34" r="4.5" fill="#34D399"/>
+  <text x="50" y="39" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" letter-spacing="1.3" fill="#8B95A8">AI &amp; BACKEND SYSTEMS</text>
+  <rect x="22" y="60" width="544" height="98" rx="12" fill="#1A2030" stroke="#242B3D"/>
+  <rect x="36" y="78" width="4" height="62" rx="2" fill="#2DD4BF"/>
+  <text x="52" y="91" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#F0F4F8">Grounded Analytics Workbench</text>
+  <rect x="494" y="74" width="56" height="24" rx="7" fill="#2DD4BF"/>
+  <text x="522" y="90" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0D1117">PROD</text>
+  <text x="52" y="117" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" fill="#F0F4F8">Chat BI workbench: Fact Grounding, PDF/DOCX/PPTX, Postgres MCP.</text>
+  <text x="52" y="140" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" fill="#8B95A8">FastAPI · React/TS · Docker · 257+ tests · 31 ADRs</text>
+  <rect x="22" y="168" width="544" height="98" rx="12" fill="#1A2030" stroke="#242B3D"/>
+  <rect x="36" y="186" width="4" height="62" rx="2" fill="#2DD4BF"/>
+  <text x="52" y="199" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#F0F4F8">On-Prem Document AI &amp; RAG</text>
+  <rect x="494" y="182" width="56" height="24" rx="7" fill="#2DD4BF"/>
+  <text x="522" y="198" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0D1117">PROD</text>
+  <text x="52" y="225" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" fill="#F0F4F8">Office/PDF to RAG Markdown + scanned waybill OCR/VLM.</text>
+  <text x="52" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" fill="#8B95A8">Docling · OpenCV · TrOCR ONNX · Qwen VLM · 226+ tests</text>
+  <rect x="22" y="276" width="544" height="98" rx="12" fill="#1A2030" stroke="#242B3D"/>
+  <rect x="36" y="294" width="4" height="62" rx="2" fill="#8B95A8"/>
+  <text x="52" y="307" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#F0F4F8">prototip — Multi-Tenant NL-to-SQL BI</text>
+  <rect x="494" y="290" width="56" height="24" rx="7" fill="#242B3D"/>
+  <text x="522" y="306" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F0F4F8">OSS</text>
+  <text x="52" y="333" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" fill="#F0F4F8">Natural language to guarded ClickHouse SQL, charts &amp; reports.</text>
+  <text x="52" y="356" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" fill="#8B95A8">ClickHouse · LangGraph · FastAPI · React · RAG</text>
+  <rect x="612.5" y="0.5" width="587" height="397" rx="16" fill="#131722" stroke="#242B3D"/>
+  <rect x="636" y="1" width="540" height="3" rx="1.5" fill="#F05138"/>
+  <text x="636" y="39" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" letter-spacing="1.3" fill="#8B95A8">OPEN SOURCE IMPACT</text>
+  <rect x="1092" y="21" width="84" height="24" rx="7" fill="#1A2030" stroke="#242B3D"/>
+  <text x="1134" y="37" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#F05138">LIVE API</text>
+  <text x="636" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="700" fill="#F05138">184</text>
+  <text x="729" y="81" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#F0F4F8">merged PRs</text>
+  <text x="729" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" fill="#8B95A8">across 21 external repositories</text>
+  <rect x="636" y="118" width="540" height="1" fill="#242B3D"/>
+  <text x="636" y="154" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#F0F4F8">OneBusAway/onebusaway-ios</text>
+  <rect x="898" y="142" width="196" height="12" rx="6" fill="#1A2030"/>
+  <rect class="oss-fill" style="animation-delay:-0.0s" x="898" y="142" width="196" height="12" rx="6" fill="#F05138"/>
+  <text x="1176" y="154" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#F0F4F8">77</text>
+  <text x="636" y="194" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#F0F4F8">iliyami/MacSai</text>
+  <rect x="898" y="182" width="196" height="12" rx="6" fill="#1A2030"/>
+  <rect class="oss-fill" style="animation-delay:-0.4s" x="898" y="182" width="109" height="12" rx="6" fill="#F05138"/>
+  <text x="1176" y="194" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#F0F4F8">43</text>
+  <text x="636" y="234" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#F0F4F8">chattymin/PokeTokenBar</text>
+  <rect x="898" y="222" width="196" height="12" rx="6" fill="#1A2030"/>
+  <rect class="oss-fill" style="animation-delay:-0.8s" x="898" y="222" width="84" height="12" rx="6" fill="#2DD4BF"/>
+  <text x="1176" y="234" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#F0F4F8">33</text>
+  <text x="636" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#F0F4F8">vorssaint/vorssaint-utils</text>
+  <rect x="898" y="262" width="196" height="12" rx="6" fill="#1A2030"/>
+  <rect class="oss-fill" style="animation-delay:-1.2s" x="898" y="262" width="41" height="12" rx="6" fill="#2DD4BF"/>
+  <text x="1176" y="274" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#F0F4F8">16</text>
+  <text x="636" y="314" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#F0F4F8">Chuloo/mural</text>
+  <rect x="898" y="302" width="196" height="12" rx="6" fill="#1A2030"/>
+  <rect class="oss-fill" style="animation-delay:-1.6s" x="898" y="302" width="18" height="12" rx="6" fill="#2DD4BF"/>
+  <text x="1176" y="314" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#F0F4F8">7</text>
+  <rect x="636" y="340" width="540" height="1" fill="#242B3D"/>
+  <text x="636" y="370" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#8B95A8"><tspan fill="#2DD4BF" font-weight="600">Latest:</tspan> StanfordSpezi/SpeziFirebase#64 · test: migrate unit t...</text>
+</svg>

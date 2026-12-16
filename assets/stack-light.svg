@@ -1,63 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 364" width="1200" height="364" role="img" aria-label="AI &amp; Backend: Python, FastAPI, LLM / VLM, RAG &amp; IDP, MCP, PostgreSQL, ClickHouse, LangGraph, Docker, pytest; Apple Platforms: Swift 6, SwiftUI, SwiftData, UIKit, HealthKit, watchOS, Core ML, Vision, WidgetKit, ActivityKit, Firebase; Web &amp; Tooling: TypeScript, React, Vite, Playwright, XeLaTeX, GitHub Actions, Xcode, Figma">
-  <text x="0" y="14" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="1.4" fill="#6E6E73">AI &amp; Backend</text>
-  <rect x="0" y="26" width="98" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="18" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">Python</text>
-  <rect x="108" y="26" width="108" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="126" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">FastAPI</text>
-  <rect x="226" y="26" width="129" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="244" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">LLM / VLM</text>
-  <rect x="365" y="26" width="129" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="383" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">RAG &amp; IDP</text>
-  <rect x="504" y="26" width="67" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="522" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">MCP</text>
-  <rect x="581" y="26" width="140" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="599" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">PostgreSQL</text>
-  <rect x="731" y="26" width="140" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="749" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">ClickHouse</text>
-  <rect x="881" y="26" width="129" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="899" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">LangGraph</text>
-  <rect x="1020" y="26" width="98" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="1038" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">Docker</text>
-  <rect x="0" y="76" width="98" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="18" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">pytest</text>
-  <text x="0" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="1.4" fill="#6E6E73">Apple Platforms</text>
-  <rect x="0" y="164" width="108" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="18" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">Swift 6</text>
-  <rect x="118" y="164" width="108" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="136" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">SwiftUI</text>
-  <rect x="236" y="164" width="129" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="254" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">SwiftData</text>
-  <rect x="375" y="164" width="88" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="393" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">UIKit</text>
-  <rect x="473" y="164" width="129" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="491" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">HealthKit</text>
-  <rect x="612" y="164" width="108" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="630" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">watchOS</text>
-  <rect x="730" y="164" width="108" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="748" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">Core ML</text>
-  <rect x="848" y="164" width="98" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="866" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">Vision</text>
-  <rect x="956" y="164" width="129" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="974" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">WidgetKit</text>
-  <rect x="0" y="214" width="150" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="18" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">ActivityKit</text>
-  <rect x="160" y="214" width="119" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="178" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">Firebase</text>
-  <text x="0" y="290" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="1.4" fill="#6E6E73">Web &amp; Tooling</text>
-  <rect x="0" y="302" width="140" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="18" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">TypeScript</text>
-  <rect x="150" y="302" width="88" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="168" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">React</text>
-  <rect x="248" y="302" width="77" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="266" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">Vite</text>
-  <rect x="335" y="302" width="140" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="353" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">Playwright</text>
-  <rect x="485" y="302" width="108" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="503" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">XeLaTeX</text>
-  <rect x="603" y="302" width="181" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="621" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">GitHub Actions</text>
-  <rect x="794" y="302" width="88" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="812" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">Xcode</text>
-  <rect x="892" y="302" width="88" height="40" rx="10" fill="#F0F0F3" stroke="#D8D8DC"/>
-  <text x="910" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#262626">Figma</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 294" width="1200" height="294" role="img" aria-label="AI &amp; Backend: Python, FastAPI, LLM / VLM, RAG &amp; IDP, MCP, PostgreSQL, ClickHouse, LangGraph, Docker, pytest; Apple Platforms: Swift 6, SwiftUI, SwiftData, UIKit, HealthKit, watchOS, Core ML, Vision, WidgetKit, ActivityKit, Firebase; Web &amp; Tooling: TypeScript, React, Vite, Playwright, XeLaTeX, GitHub Actions, Xcode, Figma">
+  <rect x="0.5" y="0.5" width="1199" height="293" rx="16" fill="#F6F8FA" stroke="#D8DEE4"/>
+  <circle cx="30" cy="29" r="4" fill="#0D9488"/>
+  <text x="44" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.2" fill="#4B5563">AI &amp; BACKEND</text>
+  <rect x="24" y="48" width="80" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="37" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">Python</text>
+  <rect x="112" y="48" width="89" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="125" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">FastAPI</text>
+  <rect x="209" y="48" width="107" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="222" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">LLM / VLM</text>
+  <rect x="324" y="48" width="107" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="337" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">RAG &amp; IDP</text>
+  <rect x="439" y="48" width="53" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="452" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">MCP</text>
+  <rect x="500" y="48" width="116" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="513" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">PostgreSQL</text>
+  <rect x="624" y="48" width="116" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="637" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">ClickHouse</text>
+  <rect x="748" y="48" width="107" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="761" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">LangGraph</text>
+  <rect x="863" y="48" width="80" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="876" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">Docker</text>
+  <rect x="951" y="48" width="80" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="964" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">pytest</text>
+  <circle cx="30" cy="119" r="4" fill="#D94128"/>
+  <text x="44" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.2" fill="#4B5563">APPLE PLATFORMS</text>
+  <rect x="24" y="138" width="89" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="37" y="163" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">Swift 6</text>
+  <rect x="121" y="138" width="89" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="134" y="163" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">SwiftUI</text>
+  <rect x="218" y="138" width="107" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="231" y="163" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">SwiftData</text>
+  <rect x="333" y="138" width="71" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="346" y="163" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">UIKit</text>
+  <rect x="412" y="138" width="107" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="425" y="163" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">HealthKit</text>
+  <rect x="527" y="138" width="89" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="540" y="163" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">watchOS</text>
+  <rect x="624" y="138" width="89" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="637" y="163" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">Core ML</text>
+  <rect x="721" y="138" width="80" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="734" y="163" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">Vision</text>
+  <rect x="809" y="138" width="107" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="822" y="163" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">WidgetKit</text>
+  <rect x="924" y="138" width="125" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="937" y="163" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">ActivityKit</text>
+  <rect x="1057" y="138" width="98" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="1070" y="163" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">Firebase</text>
+  <circle cx="30" cy="209" r="4" fill="#4B5563"/>
+  <text x="44" y="214" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.2" fill="#4B5563">WEB &amp; TOOLING</text>
+  <rect x="24" y="228" width="116" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="37" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">TypeScript</text>
+  <rect x="148" y="228" width="71" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="161" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">React</text>
+  <rect x="227" y="228" width="62" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="240" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">Vite</text>
+  <rect x="297" y="228" width="116" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="310" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">Playwright</text>
+  <rect x="421" y="228" width="89" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="434" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">XeLaTeX</text>
+  <rect x="518" y="228" width="152" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="531" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">GitHub Actions</text>
+  <rect x="678" y="228" width="71" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="691" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">Xcode</text>
+  <rect x="757" y="228" width="71" height="38" rx="10" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="770" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#111827">Figma</text>
 </svg>
