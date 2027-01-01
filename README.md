@@ -50,7 +50,7 @@
   <img src="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/app-workouttracker-dark.svg?v=202701011829" width="100%" alt="WorkoutTracker">
 </picture>
 </a>
-<a href="https://apps.apple.com/us/app/foodtracker-ai-macro-tracker/id6778506345">
+<a href="https://apps.apple.com/us/app/foodtracker-ai-calorie-diet/id6778506345">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/app-foodtracker-dark.svg?v=202701011829">
   <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/Borisserz/Borisserz@main/assets/app-foodtracker-light.svg?v=202701011829">

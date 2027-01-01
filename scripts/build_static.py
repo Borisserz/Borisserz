@@ -59,9 +59,9 @@ APPS = [
         "slug": "foodtracker",
         "name": "FoodTracker",
         "github": "https://github.com/Borisserz/FoodTracker",
-        "store": "https://apps.apple.com/us/app/foodtracker-ai-macro-tracker/id6778506345",
-        "blurb": "v2.1: Vertex AI meal scanner across 7 locales, synced with training load.",
-        "chips": "HealthKit · Vertex AI · Computer vision",
+        "store": "https://apps.apple.com/us/app/foodtracker-ai-calorie-diet/id6778506345",
+        "blurb": "v2.1: OpenRouter AI meal scanner across 7 locales, synced with training load.",
+        "chips": "HealthKit · OpenRouter · Computer vision",
     },
     {
         "slug": "fitrpg",
@@ -76,8 +76,8 @@ APPS = [
         "name": "Yoga",
         "github": "https://github.com/Borisserz/Yoga",
         "store": "https://apps.apple.com/us/app/yoga-coach-relax/id6795662863",
-        "blurb": "Real-time pose tracking, joint angles, spoken feedback, leaderboard.",
-        "chips": "Vision · VNHumanBodyPose · Firestore",
+        "blurb": "v2.1: Real-time pose tracking, 38 poses, ElevenLabs audio, Swift 6.",
+        "chips": "Vision · VNHumanBodyPose · OpenRouter",
     },
     {
         "slug": "stepper",
@@ -97,8 +97,8 @@ STATUS = [
 
 # Every entry below is backed by code in the repositories / resume, not aspiration.
 STACK = [
-    ("AI & Data", ["Python", "LLM / VLM", "RAG & IDP", "MCP", "LangGraph",
-                   "Vertex AI", "Gemini", "PostgreSQL", "ClickHouse",
+    ("AI & Data", ["Python", "LLM / VLM", "RAG & IDP", "LangGraph",
+                   "OpenRouter", "DeepSeek", "Gemini", "PostgreSQL", "ClickHouse",
                    "Docling", "pandas"]),
     ("iOS", ["Swift 6", "SwiftUI", "SwiftData", "Swift Charts", "WidgetKit",
              "Live Activities", "HealthKit", "MapKit", "Core ML", "Vision",
