@@ -41,6 +41,21 @@ LOGIN = os.environ.get("PROFILE_LOGIN", "Borisserz")
 API = "https://api.github.com"
 GRAPHQL = API + "/graphql"
 
+# Repositories excluded from public OSS stats & latest-merges cards
+# (coursework/lab repos with internal IPs, non-OSS companion repos).
+EXCLUDED_REPO_PREFIXES = ("kawunus/",)
+EXCLUDED_REPOS = frozenset({
+    "moggerrescure/information",
+    "moggerrescure/site",
+})
+
+
+def is_excluded_repo(repo):
+    lower = repo.lower()
+    if lower in EXCLUDED_REPOS:
+        return True
+    return any(lower.startswith(prefix) for prefix in EXCLUDED_REPO_PREFIXES)
+
 # GitHub's own language colours, so the split reads the same as on a repo page.
 LANG_COLORS = {
     "Swift": "#F05138",
@@ -183,6 +198,8 @@ def parse(user, pr_items):
     merges = []
     for item in pr_items:
         repo = "/".join(item["repository_url"].split("/")[-2:])
+        if is_excluded_repo(repo):
+            continue
         entry = external.setdefault(repo, {"prs": 0, "merged": 0})
         entry["prs"] += 1
         pr = item.get("pull_request") or {}
