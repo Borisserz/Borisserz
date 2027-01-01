@@ -99,12 +99,12 @@ STATUS = [
 STACK = [
     ("AI & Data", ["Python", "LLM / VLM", "RAG & IDP", "LangGraph",
                    "OpenRouter", "DeepSeek", "Gemini", "PostgreSQL", "ClickHouse",
-                   "Docling", "pandas"]),
+                   "OCR / CV", "pandas"]),
     ("iOS", ["Swift 6", "SwiftUI", "SwiftData", "Swift Charts", "WidgetKit",
              "Live Activities", "HealthKit", "MapKit", "Core ML", "Vision",
              "watchOS"]),
     ("Backend", ["FastAPI", "Docker", "Firebase", "REST", "Node.js", "Java"]),
-    ("Patterns", ["MVVM", "Combine", "async/await", "Actors", "Fact Grounding"]),
+    ("Patterns", ["MVVM", "Combine", "async/await", "Actors", "SQLAlchemy"]),
     ("Web & tooling", ["TypeScript", "React", "Tailwind", "Playwright",
                        "Xcode", "Figma", "GitHub Actions", "pytest"]),
 ]
